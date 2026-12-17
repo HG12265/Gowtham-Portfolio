@@ -4,6 +4,7 @@ import { MotionProvider } from './context/MotionContext';
 import './styles/tokens.css';
 import './styles/globals.css';
 import './styles/homepage.css';
+import './styles/about.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

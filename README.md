@@ -1,16 +1,16 @@
-# GOWTHAM. — Crimson Noir Portfolio (Phase 02)
+# GOWTHAM. — Crimson Noir Portfolio (Phase 03)
 
 A custom-engineered, cinematic personal portfolio built around the **Crimson Noir** visual identity.  
-**Current Milestone:** Phase 02 — Cinematic Homepage & Interactive 3D Experience (Phase 01 Design System & Foundation preserved).
+**Current Milestone:** Phase 03 — Cinematic About Me & Verified Personal Identity (Phases 01 & 02 preserved).
 
-> **Scope Notice:** Phase 02 delivers the cinematic preloader, responsive navigation, asymmetrical homepage hero, kinetic typography, interactive Three.js sculpture, pointer interactions, and minimal transition threshold (`02 — NEXT CHAPTER`). Personal sections (`About`, `Skills`, `Projects`, `Experience`, `Certifications`, `Contact`) belong to Phase 03+ after manual approval.
+> **Scope Notice:** Phase 03 delivers the verified About Me chapter (`02 — PERSONAL IDENTITY`), authentic portrait presentation with monogram fallback, refined Hero identity copy, and centralized data preparation for Phases 04–07. Skills, Projects, Education, Experience, Certifications, and Contact sections are intentionally NOT rendered yet and await later phases after manual approval.
 
 ---
 
 ## Technology Stack
 
 - **Framework & Build:** React 19, Vite, JavaScript (ES Modules)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + CSS Custom Properties (`tokens.css`, `globals.css`, `homepage.css`)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + CSS Custom Properties (`tokens.css`, `globals.css`, `homepage.css`, `about.css`)
 - **Motion & Smooth Scroll:** GSAP, GSAP ScrollTrigger, `@gsap/react`, Lenis
 - **3D / WebGL Stack:** Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`)
 - **Iconography:** Lucide React
@@ -31,7 +31,7 @@ npm install
 | `npm run build` | Bundle optimized production build into `dist/` |
 | `npm run preview` | Preview the production `dist/` build locally |
 
-> **Dev-only Design System Reference:** While running `npm run dev`, append `?preview=design-system` to view the Phase 01 `DesignSystemPreview` tokens page. Production builds omit it from the default public homepage.
+> **Dev-only Design System Reference:** While running `npm run dev`, append `?preview=design-system` to inspect the Phase 01 `DesignSystemPreview` tokens page. Production builds keep it off the default public homepage.
 
 ---
 
@@ -40,11 +40,13 @@ npm install
 ```text
 Gowtham-Portfolio
 ├── public
-│   ├── documents / fonts / images / models / textures
+│   ├── documents / fonts / models / textures
+│   ├── images/gowtham-portrait.webp
 │   └── favicon.svg
 ├── src
 │   ├── assets
 │   ├── components
+│   │   ├── about         # AboutNarrative, IdentityGrid, PersonalWordmark, PortraitFrame, ProfessionalHighlights, SocialLinks
 │   │   ├── animations    # CinematicPreloader, KineticText, MagneticButton, Reveal, ScrollIndicator
 │   │   ├── common        # Button, Monogram, SectionHeading, SurfaceCard, Typography
 │   │   ├── layout        # AmbientBackdrop, Container, MobileMenu, Navbar, SectionWrapper
@@ -52,9 +54,9 @@ Gowtham-Portfolio
 │   ├── config            # animation.js, navigation.js, theme.js
 │   ├── context           # motion-context.js, MotionContext.jsx
 │   ├── data              # designSystem.js, portfolioData.js
-│   ├── hooks             # useHeroAnimation, useInViewport, useMediaQuery, useMotion, usePageVisibility, usePointerPosition, useReducedMotion
-│   ├── sections          # HeroSection, SectionTransition, DesignSystemPreview (dev-only)
-│   ├── styles            # tokens.css, globals.css, homepage.css
+│   ├── hooks             # useAboutAnimation, useHeroAnimation, useInViewport, useMediaQuery, useMotion, usePageVisibility, usePointerPosition, useReducedMotion
+│   ├── sections          # HeroSection, AboutSection, SectionTransition, DesignSystemPreview (dev-only)
+│   ├── styles            # tokens.css, globals.css, homepage.css, about.css
 │   ├── utils             # cn.js, motion.js, webgl.js
 │   ├── App.jsx
 │   └── main.jsx
@@ -67,60 +69,57 @@ Gowtham-Portfolio
 
 ---
 
-## Phase 02 Architecture Summary
+## Phase 03 Implementation Summary
 
-### 1. Homepage Composition (`HeroSection.jsx` & `SectionTransition.jsx`)
-- **Asymmetrical Editorial Layout:** Uses `100svh` (with `100vh` fallback) pairing left-aligned editorial typography (`01 — THE INTRODUCTION`, `THE PERSONAL PORTFOLIO OF`, oversized kinetic `GOWTHAM.`, tagline, description, magnetic CTA, and scroll indicator) with a right/overlapping Three.js sculpture stage.
-- **Minimal Transition Area (`#next-chapter`):** Neutral `02 — NEXT CHAPTER` threshold section providing a valid Lenis scroll target and pacing bridge for Phase 03 (`About`) without fabricating personal details.
+### 1. Verified Personal Information Sources
+- **Primary Source:** Verified resume-derived profile supplied for Phase 03 (`G. Gowtham`, Full Stack Developer / MCA Candidate at Periyar University, Salem, Tamil Nadu, India; BCA from AVS Arts & Science College, Omalur; four featured projects; two internships; Department President leadership).
+- **Supplementary References:** Existing portfolio (`https://itsgowtham.vercel.app/`), LinkedIn (`https://www.linkedin.com/in/gowtham-g-b75990292/`), GitHub (`https://github.com/HG12265`). Any discrepancies (such as an additional health-tech project on the legacy Vercel site) are documented without altering resume-derived counts.
+- **Confirmed Portrait Asset:** Supplied studio portrait converted cleanly to `public/images/gowtham-portrait.webp` (`1122 × 1402`, 4:5 aspect ratio).
 
-### 2. Preloader Architecture (`CinematicPreloader.jsx`)
-- Plays a ~1.4s GSAP curtain sequence on the first visit of each browser session (`sessionStorage` key `gowtham_crimson_noir_intro_seen`).
-- Reveals the `G.` monogram, `CRIMSON NOIR` metadata, sequence progress counter (`SEQ 000%–100%`), and cherry-red progress hairline before sweeping upward.
-- Includes a keyboard-accessible **Skip Intro** button, `Escape` key handler, failsafe 2.6s timeout, React StrictMode cleanup safety, and immediate bypass under `prefers-reduced-motion`.
+### 2. Centralized Portfolio Data (`src/data/portfolioData.js`)
+- Houses `profile`, refined `hero` identity copy (`FULL STACK DEVELOPER · MCA CANDIDATE`), `about` (4 verified biography paragraphs + focus areas), `socialLinks`, `ABOUT_IDENTITY_DETAILS` (filtering empty optional values), and `ABOUT_HIGHLIGHTS` (deriving `04` Featured Projects and `02` Internships directly from centralized arrays).
+- Also prepares structured data for Phases 04–07 (`skills`, `featuredProjects`, `education`, `internships`, `leadership`, `certifications`, `achievements`) without rendering those sections in Phase 03.
 
-### 3. GSAP Timeline & ScrollTrigger (`useHeroAnimation.js`)
-- Coordinates masked character-by-character vertical reveal (`KineticText`), subtle letter-spacing contraction, sculpture scale/opacity entry, supporting copy, and CTA choreography once the preloader begins lifting.
-- **Reversible Scroll Exit:** Scrubbed ScrollTrigger translates hero content and adjusts a shared `scrollProgressRef` read by Three.js `useFrame` (no pinning, no scroll hijacking).
+### 3. Replacing / Updating the Portrait (`PortraitFrame.jsx`)
+- Replace `public/images/gowtham-portrait.webp` (recommended 4:5 aspect ratio) and update `PORTFOLIO_DATA.profile.portrait` dimensions/alt text if needed.
+- If the image path is omitted or fails to load (`onError`), `PortraitFrame` renders a custom Crimson Noir `G.` monogram artwork inside the same `aspect-[4/5]` frame with zero layout shift.
 
-### 4. Navigation (`Navbar.jsx`, `MobileMenu.jsx`, `config/navigation.js`)
-- **Desktop:** Transparent-to-obsidian scroll transition, `G.` monogram, active section tracking via `IntersectionObserver`, animated cherry-red underline, and Lenis smooth scrolling. Only implemented destinations (`#hero`, `#next-chapter`) are active links; future chapters remain non-interactive configuration entries.
-- **Mobile:** Full-screen animated overlay drawer with staggered GSAP reveals, oversized Space Grotesk links, upcoming chapter roadmap label, `Escape` key close, focus trapping/restoration, auto-close on resize to desktop, and guaranteed `body` + Lenis scroll-lock cleanup.
+### 4. About Section Animation Choreography (`useAboutAnimation.js`)
+- Coordinates via `useGSAP` + `ScrollTrigger` (`once: true` for entrances, `scrub: 0.7` for reversible portrait parallax):
+  1. Top cherry-red gradient hairline + `02 — PERSONAL IDENTITY` eyebrow
+  2. Masked `Behind the identity.` heading reveal
+  3. Portrait curtain sweep + `1.08 → 1.0` scale settle + corner accent reveal
+  4. Staggered 4-paragraph biography, focus areas, and identity ledger rows
+  5. Restrained count-up for `04` Featured Projects and `02` Internships (`sr-only` final values always exposed immediately)
+  6. Social links and decorative `Gowtham G.` typographic wordmark reveal
 
-### 5. Three.js Sculpture, Materials & Lighting (`CrimsonSculpture.jsx`, `SceneLighting.jsx`, `HeroScene.jsx`)
-- **Geometry:** Procedural `TorusKnotGeometry` (`2, 3`) paired with gunmetal (`#292929`) and cherry-red (`#D2042D`) architectural orbital rings plus an inner polished obsidian core sphere. Mobile viewports receive reduced segment density.
-- **Material:** Dark cherry-red `MeshPhysicalMaterial` (`metalness: 0.9`, `roughness: 0.28`, `clearcoat: 0.72`) paired with a procedural `256x256` brushed-metal `CanvasTexture` roughness map. All geometries, materials, and textures are explicitly disposed on unmount.
-- **Studio Lighting:** Self-contained `<Environment resolution={256} frames={1}>` with `<Lightformer>` studio panels (neutral key, `#D2042D` rim, `#FF3658` highlight strip, `#292929` fill) plus scene key/fill/rim lights—requiring zero external HDR downloads.
+### 5. Navigation & Social Integration
+- `src/config/navigation.js` enables `Home` (`#hero`) and `About` (`#about`) only, replacing `Next Chapter`. `MotionContext.scrollTo` maps legacy `#next-chapter` targets to `#about` without duplicate DOM IDs.
+- `Explore My World` CTA, `Scroll to Explore`, desktop navbar, and mobile drawer scroll cleanly to `#about` with fixed-header offset (`-20px` + `scroll-margin-top: 72px`).
+- `SocialLinks.jsx` renders accessible links for GitHub, LinkedIn (`target="_blank" rel="noopener noreferrer"`), and Email (`mailto:itsgowtham.dev@gmail.com`).
 
-### 6. Pointer Interaction System (`usePointerPosition.js`, `MagneticButton.jsx`, `AmbientBackdrop.jsx`)
-- Active **only** on `(hover: hover) and (pointer: fine)` devices when `prefers-reduced-motion` is off.
-- Updates a stable ref (`pointerRef`) with zero React state rerenders per mousemove, driving damped sculpture orientation, subtle rim-light shift, a unified-ticker radial spotlight, and `gsap.quickTo` magnetic pull on the primary CTA. Resets cleanly to neutral on `mouseleave` / `blur`.
-
-### 7. WebGL Fallback, Reduced Motion & Performance
-- **WebGL Fallback (`SceneBoundary.jsx`, `SceneFallback.jsx`, `webgl.js`):** Lazy-loads `HeroScene` via `React.lazy` + `Suspense`, catches runtime errors and `webglcontextlost`, probes WebGL/software-renderer status, and renders a crisp Crimson Noir SVG + CSS sculptural study when 3D is unavailable.
-- **Render Suspension:** `HeroScene` switches `frameloop` to `'demand'` when scrolled out of viewport (`useInViewport`), when the browser tab is hidden (`usePageVisibility`), or under `prefers-reduced-motion`. Pixel ratio is capped (`[1, 1.5]` mobile, `[1, 2]` desktop).
-- **Reduced Motion:** Skips preloader, disables Lenis smooth wheel interpolation, disables magnetic/pointer parallax and ambient particles, and renders static typography and sculpture immediately.
-
----
-
-## Phase 01 Design Tokens (Preserved)
-
-- **Colour Distribution Target:** ~65% Jet Black (`#080808`, `#111111`) · ~25% Smoke & Neutrals (`#171717`, `#292929`, `#333333`, `#F5F5F5`, `#A1A1AA`) · ~10% Cherry Red Accents (`#D2042D`, `#90001F`, `#FF3658`).
-- **Typography:** `Space Grotesk` (Display/Headings), `Manrope` (Body), `JetBrains Mono` (Technical/Editorial Labels).
+### 6. Responsive, Accessibility & Performance Considerations
+- **Responsive:** Desktop sticky left portrait + right narrative (`lg:grid-cols-12`); stacked editorial composition on mobile (`320px–767px`) with fine-pointer tilt disabled on touch devices.
+- **Accessibility:** Single `<h1>` in Hero + `<h2>` in About, `sr-only` final highlight values, visible `#FF3658` focus rings, keyboard-navigable social links, and full `prefers-reduced-motion` support (skips curtain, parallax, pointer tilt, and count-up).
+- **Performance:** Lazy-loaded `gowtham-portrait.webp` with explicit `width`/`height` (`1122×1402`) to avoid CLS, single unified `gsap.ticker`, and preserved offscreen Three.js `frameloop` suspension in Hero.
 
 ---
 
-## Manual Testing & Verification
-
-1. Run `npm run lint` and `npm run build` to verify static checks and production bundling.
-2. Run `npm run dev` and open `http://localhost:5173/`.
-3. Verify first-visit preloader playback, **Skip Intro** / `Escape` dismissal, and `sessionStorage` bypass on reload.
-4. Test desktop pointer response (spotlight, magnetic CTA, sculpture tilt + neutral return on mouseleave) and scroll transition to `#next-chapter`.
-5. Resize through `320px`, `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`, and `1920px` and test the mobile drawer open/close/resize/Escape/focus restoration.
-6. Test `prefers-reduced-motion: reduce`, keyboard-only `Tab` navigation, and WebGL-disabled fallback (`SceneFallback`).
+## Earlier Phase Foundations (Preserved)
+- **Phase 01:** Crimson Noir CSS custom properties (`65%` Jet Black `#080808`/`#111111`, `25%` Smoke/Neutrals `#171717`/`#292929`/`#333333`/`#F5F5F5`/`#A1A1AA`, `10%` Cherry Red `#D2042D`/`#90001F`/`#FF3658`), `Space Grotesk` / `Manrope` / `JetBrains Mono` fluid scale, and reusable primitives.
+- **Phase 02:** `CinematicPreloader` (`sessionStorage` + Skip/Escape), `Navbar` + `MobileMenu`, `HeroSection` with `KineticText`, `MagneticButton`, `ScrollIndicator`, and lazy-loaded Three.js `CrimsonSculpture` + `SceneLighting` + `SceneFallback`.
 
 ---
 
-## Known Limitations & Phase 03 Integration Points
+## Manual Acceptance Testing
 
-- Personal details (`About`, `Skills`, `Projects`, `Experience`, `Certifications`, `Contact`) remain unimplemented by Phase 02 scope and are pre-registered in `src/config/navigation.js` (`enabled: false`) for Phase 03+.
-- `#next-chapter` (`SectionTransition.jsx`) serves as the Phase 03 anchor point where the `About` chapter will attach after Phase 02 approval.
+1. Run `npm run lint`, `npm run build`, and `npm run dev` (`http://localhost:5173/`).
+2. Verify Hero updates (`FULL STACK DEVELOPER · MCA CANDIDATE` and `Building scalable web applications and meaningful digital experiences.`) and confirm `Explore My World` / `Scroll to Explore` / `02 About` scroll smoothly to `#about`.
+3. Verify `AboutSection` displays `Behind the identity.`, `PortraitFrame` (`gowtham-portrait.webp`), all 4 biography paragraphs, 5 identity details, highlights (`04`, `02`, `MCA`), decorative wordmark, and GitHub / LinkedIn / Email links.
+4. Test missing/invalid `portrait.src` to confirm clean `G.` monogram fallback, and test `320px–1920px` responsiveness, keyboard `Tab` focus, mobile drawer close/scroll-lock cleanup, and `prefers-reduced-motion: reduce`.
+
+---
+
+## Known Limitations & Future Phase Data Preparation
+- Centralized data for Phase 04 (`skills`), Phase 05 (`featuredProjects`), Phase 06 (`education`, `internships`, `leadership`), and Phase 07 (`certifications`, `achievements`) is prepared in `src/data/portfolioData.js` and remains unrendered in Phase 03.
+- Live automated Chrome DevTools inspection requires Chrome remote debugging to be enabled (`chrome://inspect/#remote-debugging`).

@@ -59,8 +59,14 @@ export function MotionProvider({ children }) {
 
   const scrollTo = useCallback(
     (target, options = {}) => {
+      const resolvedSelector =
+        target === '#next-chapter' && !document.querySelector('#next-chapter')
+          ? '#about'
+          : target;
       const element =
-        typeof target === 'string' ? document.querySelector(target) : target;
+        typeof resolvedSelector === 'string'
+          ? document.querySelector(resolvedSelector)
+          : resolvedSelector;
       if (!element) return;
 
       if (lenisRef.current && !reducedMotion) {

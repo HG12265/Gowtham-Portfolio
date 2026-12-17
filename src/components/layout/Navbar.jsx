@@ -57,7 +57,7 @@ export function Navbar() {
 
   const handleNavigate = useCallback(
     (href) => {
-      scrollTo(href, { offset: 0 });
+      scrollTo(href, { offset: href === '#hero' ? 0 : -20 });
     },
     [scrollTo]
   );

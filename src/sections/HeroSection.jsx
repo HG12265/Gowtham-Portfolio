@@ -43,7 +43,7 @@ export function HeroSection({ introComplete = true }) {
   }, []);
 
   const handleExploreClick = () => {
-    scrollTo(PORTFOLIO_DATA.hero.ctaTarget, { offset: 0 });
+    scrollTo(PORTFOLIO_DATA.hero.ctaTarget, { offset: -20 });
   };
 
   return (
@@ -95,8 +95,22 @@ export function HeroSection({ introComplete = true }) {
               />
             </div>
 
+            {/* Verified Professional Identity Label */}
+            <div
+              data-hero-supporting
+              className="mt-4 inline-flex items-center gap-2.5 rounded-[var(--radius-sm)] border border-[var(--color-muted-border)] bg-[var(--color-elevated-surface)]/80 px-3 py-1.5"
+            >
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-[var(--color-cherry-red)]"
+                aria-hidden="true"
+              />
+              <MonoLabel tone="primary" className="text-[11px] tracking-[0.12em]">
+                {PORTFOLIO_DATA.hero.roleLabel}
+              </MonoLabel>
+            </div>
+
             {/* Creative Tagline & Supporting Copy */}
-            <div className="mt-5 max-w-xl sm:mt-7">
+            <div className="mt-4 max-w-xl sm:mt-5">
               <p
                 data-hero-supporting
                 className="font-[var(--font-display)] text-xl font-medium tracking-[-0.015em] text-[var(--color-primary-text)] sm:text-2xl md:text-[1.65rem]"

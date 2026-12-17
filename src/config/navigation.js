@@ -1,7 +1,7 @@
 /**
  * Centralized Navigation Architecture
- * Future sections are registered here for roadmap consistency, while only
- * destinations implemented in the current phase are enabled as interactive links.
+ * Phase 03 enables Home (#hero) and About (#about) only.
+ * Future sections remain disabled until their respective phases are implemented.
  */
 export const NAV_ITEMS = [
   {
@@ -13,24 +13,16 @@ export const NAV_ITEMS = [
     phase: '02',
   },
   {
-    id: 'next-chapter',
-    index: '02',
-    label: 'Next Chapter',
-    href: '#next-chapter',
-    enabled: true,
-    phase: '02',
-  },
-  {
     id: 'about',
-    index: '03',
+    index: '02',
     label: 'About',
     href: '#about',
-    enabled: false,
+    enabled: true,
     phase: '03',
   },
   {
     id: 'skills',
-    index: '04',
+    index: '03',
     label: 'Skills',
     href: '#skills',
     enabled: false,
@@ -38,7 +30,7 @@ export const NAV_ITEMS = [
   },
   {
     id: 'projects',
-    index: '05',
+    index: '04',
     label: 'Projects',
     href: '#projects',
     enabled: false,
@@ -46,11 +38,19 @@ export const NAV_ITEMS = [
   },
   {
     id: 'experience',
-    index: '06',
+    index: '05',
     label: 'Experience',
     href: '#experience',
     enabled: false,
     phase: '06',
+  },
+  {
+    id: 'certifications',
+    index: '06',
+    label: 'Certifications',
+    href: '#certifications',
+    enabled: false,
+    phase: '07',
   },
   {
     id: 'contact',
@@ -58,7 +58,7 @@ export const NAV_ITEMS = [
     label: 'Contact',
     href: '#contact',
     enabled: false,
-    phase: '07',
+    phase: '08',
   },
 ];
 

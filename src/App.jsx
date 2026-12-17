@@ -2,8 +2,8 @@ import { Suspense, lazy, useCallback, useState } from 'react';
 import { CinematicPreloader } from './components/animations';
 import { AmbientBackdrop, Navbar } from './components/layout';
 import { useMotion } from './hooks/useMotion';
+import { AboutSection } from './sections/AboutSection';
 import { HeroSection } from './sections/HeroSection';
-import { SectionTransition } from './sections/SectionTransition';
 import { shouldPlayIntro } from './utils/motion';
 
 const LazyDesignSystemPreview = lazy(() =>
@@ -60,7 +60,7 @@ export function App() {
 
       <main id="main-content" tabIndex={-1} className="outline-none">
         <HeroSection introComplete={introComplete} />
-        <SectionTransition />
+        <AboutSection />
       </main>
     </div>
   );
