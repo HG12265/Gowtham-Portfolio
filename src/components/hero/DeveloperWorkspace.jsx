@@ -94,10 +94,10 @@ export function DeveloperWorkspace({
             className="cn-editor-layer-mid pointer-events-none absolute inset-0 hidden rounded-[var(--radius-md)] sm:block"
           />
 
-          {/* Main Floating Code Editor */}
+          {/* Main Floating Code Editor with subtle dark glassmorphism */}
           <div
             data-ws-editor
-            className="cn-editor-window relative z-10 overflow-hidden rounded-[var(--radius-md)]"
+            className="cn-editor-window relative z-10 overflow-hidden rounded-[var(--radius-md)] border border-white/10 bg-[#111115]/85 backdrop-blur-md"
           >
             {/* Top Cherry Red rim accent */}
             <div

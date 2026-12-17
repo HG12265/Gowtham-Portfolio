@@ -12,12 +12,30 @@
 }
 
 .cn-editor-window {
-  background: linear-gradient(180deg, #141418 0%, #0a0a0d 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 0 0 1px rgba(210, 4, 45, 0.14),
+    0 0 36px -10px rgba(225, 29, 72, 0.22),
     0 26px 50px -24px rgba(0, 0, 0, 0.94);
+}
+
+/* Slow gentle floating dust/ember particles around code card */
+@keyframes cnHeroEmberFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.cn-hero-ember {
+  animation: cnHeroEmberFloat var(--ember-duration, 10s) ease-in-out infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+.cn-hero-bg-paused .cn-hero-ember {
+  animation-play-state: paused !important;
 }
 
 .cn-editor-layer-back {
@@ -129,7 +147,8 @@
   .cn-workspace-float,
   .cn-tech-float-a,
   .cn-tech-float-b,
-  .cn-editor-cursor {
+  .cn-editor-cursor,
+  .cn-hero-ember {
     animation: none !important;
     transform: none !important;
   }

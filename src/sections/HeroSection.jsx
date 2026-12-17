@@ -12,7 +12,7 @@ import {
   ScrollIndicator,
 } from '../components/animations';
 import { SocialLinks } from '../components/about';
-import { DeveloperWorkspace } from '../components/hero';
+import { DeveloperWorkspace, HeroBackground } from '../components/hero';
 import { Container } from '../components/layout';
 
 /**
@@ -44,8 +44,14 @@ export function HeroSection({ introComplete = true }) {
       id="hero"
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="cn-hero-viewport relative flex flex-col justify-center overflow-x-clip"
+      className="cn-hero-viewport relative flex flex-col justify-center overflow-x-clip bg-[#08080A]"
     >
+      <HeroBackground
+        inView={inView}
+        isPageVisible={isPageVisible}
+        reducedMotion={reducedMotion}
+      />
+
       <Container className="relative z-10 w-full py-5 md:py-8">
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-10">
           {/* Preserved Left Content Area (~58%) */}
