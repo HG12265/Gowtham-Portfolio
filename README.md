@@ -1,37 +1,37 @@
-# GOWTHAM. — Crimson Noir Portfolio (Phase 01)
+# GOWTHAM. — Crimson Noir Portfolio (Phase 02)
 
 A custom-engineered, cinematic personal portfolio built around the **Crimson Noir** visual identity.  
-**Current Milestone:** Phase 01 — Project Foundation & Design System.
+**Current Milestone:** Phase 02 — Cinematic Homepage & Interactive 3D Experience (Phase 01 Design System & Foundation preserved).
 
-> **Scope Notice:** Phase 01 delivers only the foundational architecture, design system tokens, typography scale, motion infrastructure, WebGL capability boundary, and a temporary design system preview. Production homepage, 3D hero, preloader, and content sections belong to Phase 02+ after manual approval.
+> **Scope Notice:** Phase 02 delivers the cinematic preloader, responsive navigation, asymmetrical homepage hero, kinetic typography, interactive Three.js sculpture, pointer interactions, and minimal transition threshold (`02 — NEXT CHAPTER`). Personal sections (`About`, `Skills`, `Projects`, `Experience`, `Certifications`, `Contact`) belong to Phase 03+ after manual approval.
 
 ---
 
 ## Technology Stack
 
 - **Framework & Build:** React 19, Vite, JavaScript (ES Modules)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + CSS Custom Properties
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + CSS Custom Properties (`tokens.css`, `globals.css`, `homepage.css`)
 - **Motion & Smooth Scroll:** GSAP, GSAP ScrollTrigger, `@gsap/react`, Lenis
-- **3D / WebGL Ready Stack:** Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`)
+- **3D / WebGL Stack:** Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`)
 - **Iconography:** Lucide React
 - **Code Quality:** ESLint (`@eslint/js`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`)
 
 ---
 
-## Installation
+## Installation & Commands
 
 ```bash
 npm install
 ```
 
-## Development & Build Commands
-
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start local Vite development server |
+| `npm run dev` | Start local Vite development server (`http://localhost:5173/`) |
 | `npm run lint` | Run ESLint across all JavaScript/JSX files |
 | `npm run build` | Bundle optimized production build into `dist/` |
 | `npm run preview` | Preview the production `dist/` build locally |
+
+> **Dev-only Design System Reference:** While running `npm run dev`, append `?preview=design-system` to view the Phase 01 `DesignSystemPreview` tokens page. Production builds omit it from the default public homepage.
 
 ---
 
@@ -40,88 +40,87 @@ npm install
 ```text
 Gowtham-Portfolio
 ├── public
-│   ├── images
-│   ├── models
-│   ├── textures
-│   ├── fonts
-│   └── documents
+│   ├── documents / fonts / images / models / textures
+│   └── favicon.svg
 ├── src
 │   ├── assets
 │   ├── components
+│   │   ├── animations    # CinematicPreloader, KineticText, MagneticButton, Reveal, ScrollIndicator
 │   │   ├── common        # Button, Monogram, SectionHeading, SurfaceCard, Typography
-│   │   ├── layout        # Container, SectionWrapper, AmbientBackdrop
-│   │   ├── animations    # Reveal (GSAP + ScrollTrigger wrapper)
-│   │   └── three         # SceneBoundary (lazy Suspense + WebGL fallback)
-│   ├── sections          # DesignSystemPreview (Phase 01 temporary page)
-│   ├── hooks             # useReducedMotion, useMotion, useMediaQuery
-│   ├── context           # MotionContext + MotionProvider
-│   ├── data              # designSystem.js token metadata
-│   ├── config            # theme.js, animation.js
-│   ├── styles            # tokens.css, globals.css
+│   │   ├── layout        # AmbientBackdrop, Container, MobileMenu, Navbar, SectionWrapper
+│   │   └── three         # CrimsonSculpture, HeroScene, SceneBoundary, SceneFallback, SceneLighting
+│   ├── config            # animation.js, navigation.js, theme.js
+│   ├── context           # motion-context.js, MotionContext.jsx
+│   ├── data              # designSystem.js, portfolioData.js
+│   ├── hooks             # useHeroAnimation, useInViewport, useMediaQuery, useMotion, usePageVisibility, usePointerPosition, useReducedMotion
+│   ├── sections          # HeroSection, SectionTransition, DesignSystemPreview (dev-only)
+│   ├── styles            # tokens.css, globals.css, homepage.css
 │   ├── utils             # cn.js, motion.js, webgl.js
 │   ├── App.jsx
 │   └── main.jsx
-├── index.html
 ├── eslint.config.js
+├── index.html
 ├── package.json
 ├── vite.config.js
-├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Crimson Noir Colour Palette
+## Phase 02 Architecture Summary
 
-Visual distribution target: **~65% Jet Black**, **~25% Smoke Gray & neutral surfaces**, **~10% Cherry Red accents**.
+### 1. Homepage Composition (`HeroSection.jsx` & `SectionTransition.jsx`)
+- **Asymmetrical Editorial Layout:** Uses `100svh` (with `100vh` fallback) pairing left-aligned editorial typography (`01 — THE INTRODUCTION`, `THE PERSONAL PORTFOLIO OF`, oversized kinetic `GOWTHAM.`, tagline, description, magnetic CTA, and scroll indicator) with a right/overlapping Three.js sculpture stage.
+- **Minimal Transition Area (`#next-chapter`):** Neutral `02 — NEXT CHAPTER` threshold section providing a valid Lenis scroll target and pacing bridge for Phase 03 (`About`) without fabricating personal details.
 
-| Token | Hex | CSS Variable | Role |
-| --- | --- | --- | --- |
-| Jet Black | `#080808` | `--color-jet-black` | Primary canvas & deep void base |
-| Secondary Background | `#111111` | `--color-secondary-bg` | Recessed section bands |
-| Elevated Surface | `#171717` | `--color-elevated-surface` | Cards & interactive containers |
-| Smoke Gray | `#292929` | `--color-smoke-gray` | Secondary fills & hover surface |
-| Muted Border | `#333333` | `--color-muted-border` | Structural hairlines & frames |
-| Cherry Red | `#D2042D` | `--color-cherry-red` | Primary CTA & strategic accents |
-| Deep Cherry | `#90001F` | `--color-deep-cherry` | Pressed states & ambient depth |
-| Highlight Red | `#FF3658` | `--color-highlight-red` | Keyboard focus & micro-highlights |
-| Primary Text | `#F5F5F5` | `--color-primary-text` | Headings & primary copy |
-| Secondary Text | `#A1A1AA` | `--color-secondary-text` | Supporting prose & metadata |
+### 2. Preloader Architecture (`CinematicPreloader.jsx`)
+- Plays a ~1.4s GSAP curtain sequence on the first visit of each browser session (`sessionStorage` key `gowtham_crimson_noir_intro_seen`).
+- Reveals the `G.` monogram, `CRIMSON NOIR` metadata, sequence progress counter (`SEQ 000%–100%`), and cherry-red progress hairline before sweeping upward.
+- Includes a keyboard-accessible **Skip Intro** button, `Escape` key handler, failsafe 2.6s timeout, React StrictMode cleanup safety, and immediate bypass under `prefers-reduced-motion`.
 
----
+### 3. GSAP Timeline & ScrollTrigger (`useHeroAnimation.js`)
+- Coordinates masked character-by-character vertical reveal (`KineticText`), subtle letter-spacing contraction, sculpture scale/opacity entry, supporting copy, and CTA choreography once the preloader begins lifting.
+- **Reversible Scroll Exit:** Scrubbed ScrollTrigger translates hero content and adjusts a shared `scrollProgressRef` read by Three.js `useFrame` (no pinning, no scroll hijacking).
 
-## Typography System
+### 4. Navigation (`Navbar.jsx`, `MobileMenu.jsx`, `config/navigation.js`)
+- **Desktop:** Transparent-to-obsidian scroll transition, `G.` monogram, active section tracking via `IntersectionObserver`, animated cherry-red underline, and Lenis smooth scrolling. Only implemented destinations (`#hero`, `#next-chapter`) are active links; future chapters remain non-interactive configuration entries.
+- **Mobile:** Full-screen animated overlay drawer with staggered GSAP reveals, oversized Space Grotesk links, upcoming chapter roadmap label, `Escape` key close, focus trapping/restoration, auto-close on resize to desktop, and guaranteed `body` + Lenis scroll-lock cleanup.
 
-- **Space Grotesk (`--font-display`):** Primary headings and editorial display marks with tight letter spacing (`-0.035em` display, `-0.02em` headings).
-- **Manrope (`--font-sans`):** Body copy and interface descriptions with balanced line height (`1.65`).
-- **JetBrains Mono (`--font-mono`):** Technical indices, hex labels, diagnostics, and numeric tokens (`+0.08em` tracking).
-- Fluid sizing via CSS `clamp()` scales smoothly from `320px` mobile to `1920px+` desktop with system font fallbacks.
+### 5. Three.js Sculpture, Materials & Lighting (`CrimsonSculpture.jsx`, `SceneLighting.jsx`, `HeroScene.jsx`)
+- **Geometry:** Procedural `TorusKnotGeometry` (`2, 3`) paired with gunmetal (`#292929`) and cherry-red (`#D2042D`) architectural orbital rings plus an inner polished obsidian core sphere. Mobile viewports receive reduced segment density.
+- **Material:** Dark cherry-red `MeshPhysicalMaterial` (`metalness: 0.9`, `roughness: 0.28`, `clearcoat: 0.72`) paired with a procedural `256x256` brushed-metal `CanvasTexture` roughness map. All geometries, materials, and textures are explicitly disposed on unmount.
+- **Studio Lighting:** Self-contained `<Environment resolution={256} frames={1}>` with `<Lightformer>` studio panels (neutral key, `#D2042D` rim, `#FF3658` highlight strip, `#292929` fill) plus scene key/fill/rim lights—requiring zero external HDR downloads.
 
----
+### 6. Pointer Interaction System (`usePointerPosition.js`, `MagneticButton.jsx`, `AmbientBackdrop.jsx`)
+- Active **only** on `(hover: hover) and (pointer: fine)` devices when `prefers-reduced-motion` is off.
+- Updates a stable ref (`pointerRef`) with zero React state rerenders per mousemove, driving damped sculpture orientation, subtle rim-light shift, a unified-ticker radial spotlight, and `gsap.quickTo` magnetic pull on the primary CTA. Resets cleanly to neutral on `mouseleave` / `blur`.
 
-## Animation & 3D Architecture
-
-- **Centralized Registration (`src/config/animation.js`):** Registers GSAP `ScrollTrigger` and `useGSAP` once and defines timing, easing, and stagger tokens.
-- **Single-Ticker Sync (`src/context/MotionContext.jsx`):** Lenis runs with `autoRaf: false` and is driven by `gsap.ticker`, emitting `ScrollTrigger.update()` on scroll so there are zero duplicate `requestAnimationFrame` loops.
-- **Reduced Motion (`prefers-reduced-motion`):** Automatically disables Lenis smooth wheel interpolation, collapses CSS transitions, and snaps GSAP reveals to their final visible state.
-- **Touch & Keyboard Preservation:** `syncTouch: false` keeps native mobile touch momentum intact, and keyboard scrolling remains unobstructed.
-- **WebGL Readiness (`src/utils/webgl.js` & `src/components/three/SceneBoundary.jsx`):** Probes WebGL/WebGL2 support and software-renderer heuristics while wrapping future lazy-loaded 3D components in `React.Suspense` and an error boundary. No heavy 3D scene is loaded in Phase 01.
+### 7. WebGL Fallback, Reduced Motion & Performance
+- **WebGL Fallback (`SceneBoundary.jsx`, `SceneFallback.jsx`, `webgl.js`):** Lazy-loads `HeroScene` via `React.lazy` + `Suspense`, catches runtime errors and `webglcontextlost`, probes WebGL/software-renderer status, and renders a crisp Crimson Noir SVG + CSS sculptural study when 3D is unavailable.
+- **Render Suspension:** `HeroScene` switches `frameloop` to `'demand'` when scrolled out of viewport (`useInViewport`), when the browser tab is hidden (`usePageVisibility`), or under `prefers-reduced-motion`. Pixel ratio is capped (`[1, 1.5]` mobile, `[1, 2]` desktop).
+- **Reduced Motion:** Skips preloader, disables Lenis smooth wheel interpolation, disables magnetic/pointer parallax and ambient particles, and renders static typography and sculpture immediately.
 
 ---
 
-## Phase 01 Implementation Details
+## Phase 01 Design Tokens (Preserved)
 
-- Installed and configured React, Vite, Tailwind CSS v4, GSAP + ScrollTrigger + `@gsap/react`, Three.js, React Three Fiber, Drei, Lenis, Lucide React, and ESLint.
-- Established design tokens, typography hierarchy, layout primitives (`Container`, `SectionWrapper`, `AmbientBackdrop`), UI primitives (`Button`, `SurfaceCard`, `SectionHeading`, `Monogram`, `Typography`), and animation wrappers (`Reveal`).
-- Built `DesignSystemPreview` showcasing the `G.` monogram, `GOWTHAM.` header, interactive hex-copy colour swatches, typography specimens, button states, sample `SurfaceCard`, live motion/WebGL diagnostics, and Phase 01 foundation status.
+- **Colour Distribution Target:** ~65% Jet Black (`#080808`, `#111111`) · ~25% Smoke & Neutrals (`#171717`, `#292929`, `#333333`, `#F5F5F5`, `#A1A1AA`) · ~10% Cherry Red Accents (`#D2042D`, `#90001F`, `#FF3658`).
+- **Typography:** `Space Grotesk` (Display/Headings), `Manrope` (Body), `JetBrains Mono` (Technical/Editorial Labels).
 
 ---
 
-## Manual Testing Instructions
+## Manual Testing & Verification
 
-1. Start the dev server with `npm run dev` and open the printed local URL in Chrome/Edge/Firefox.
-2. Open DevTools Console and confirm **zero** runtime errors or React warnings.
-3. Resize the viewport through **320px, 375px, 768px, 1024px, 1440px, and 1920px** and verify zero horizontal scrollbar/overflow.
-4. Press `Tab` repeatedly from the top of the page to verify the **Skip to content** link, visible `#FF3658` focus outlines, and interactive swatch copy & button triggers.
-5. Enable **Reduce Motion** in OS settings or DevTools Rendering (`prefers-reduced-motion: reduce`) and reload to confirm immediate reveal states and standard scrolling without smooth-scroll lag.
-6. Run `npm run lint` and `npm run build` to verify clean static checks and production bundling.
+1. Run `npm run lint` and `npm run build` to verify static checks and production bundling.
+2. Run `npm run dev` and open `http://localhost:5173/`.
+3. Verify first-visit preloader playback, **Skip Intro** / `Escape` dismissal, and `sessionStorage` bypass on reload.
+4. Test desktop pointer response (spotlight, magnetic CTA, sculpture tilt + neutral return on mouseleave) and scroll transition to `#next-chapter`.
+5. Resize through `320px`, `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`, and `1920px` and test the mobile drawer open/close/resize/Escape/focus restoration.
+6. Test `prefers-reduced-motion: reduce`, keyboard-only `Tab` navigation, and WebGL-disabled fallback (`SceneFallback`).
+
+---
+
+## Known Limitations & Phase 03 Integration Points
+
+- Personal details (`About`, `Skills`, `Projects`, `Experience`, `Certifications`, `Contact`) remain unimplemented by Phase 02 scope and are pre-registered in `src/config/navigation.js` (`enabled: false`) for Phase 03+.
+- `#next-chapter` (`SectionTransition.jsx`) serves as the Phase 03 anchor point where the `About` chapter will attach after Phase 02 approval.

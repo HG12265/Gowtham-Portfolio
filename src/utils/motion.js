@@ -1,5 +1,18 @@
 import { ANIMATION_TOKENS, gsap } from '../config/animation';
 
+export const INTRO_SESSION_KEY = 'gowtham_crimson_noir_intro_seen';
+
+export function shouldPlayIntro(reducedMotion = prefersReducedMotion()) {
+  if (reducedMotion || typeof window === 'undefined') {
+    return false;
+  }
+  try {
+    return window.sessionStorage.getItem(INTRO_SESSION_KEY) !== '1';
+  } catch {
+    return true;
+  }
+}
+
 export function prefersReducedMotion() {
   if (typeof window === 'undefined' || !window.matchMedia) {
     return false;

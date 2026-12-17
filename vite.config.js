@@ -9,8 +9,11 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/three') || id.includes('@react-three')) {
-            return 'three-vendor';
+          if (id.includes('node_modules/three')) {
+            return 'three-core';
+          }
+          if (id.includes('@react-three')) {
+            return 'r3f-vendor';
           }
           if (id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) {
             return 'motion-vendor';

@@ -1,0 +1,109 @@
+/* ==========================================================================
+   CRIMSON NOIR — PHASE 02 HOMEPAGE & KINETIC ANIMATION STYLES
+   ========================================================================== */
+
+.cn-hero-viewport {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+
+.cn-hero-title {
+  font-size: clamp(3rem, 11.5vw, 8.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+@media (min-width: 768px) {
+  .cn-hero-title {
+    font-size: clamp(4.5rem, 9.2vw, 8.75rem);
+  }
+}
+
+.cn-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.cn-char-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Controlled atmospheric vignette */
+.cn-vignette {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 48%,
+    transparent 42%,
+    rgba(8, 8, 8, 0.55) 78%,
+    rgba(8, 8, 8, 0.92) 100%
+  );
+}
+
+/* Subtle pointer-following spotlight (only active on fine pointers via CSS/JS) */
+.cn-pointer-spotlight {
+  opacity: var(--pointer-active, 0);
+  background: radial-gradient(
+    520px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgba(210, 4, 45, 0.11),
+    rgba(144, 0, 31, 0.04) 40%,
+    transparent 70%
+  );
+  transition: opacity 420ms var(--ease-cinematic);
+}
+
+/* Nav link animated hairline */
+.cn-nav-underline {
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-cinematic), opacity 280ms var(--ease-cinematic);
+}
+
+/* Minimal ambient decorative particles */
+@keyframes cnParticleDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+    opacity: 0.45;
+  }
+}
+
+.cn-particle {
+  animation: cnParticleDrift var(--particle-duration, 9s) ease-in-out infinite;
+  animation-delay: var(--particle-delay, 0s);
+}
+
+/* Scroll indicator gentle directional pulse */
+@keyframes cnScrollNudge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+    opacity: 1;
+  }
+}
+
+.cn-scroll-nudge {
+  animation: cnScrollNudge 2.4s var(--ease-cinematic) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-particle,
+  .cn-scroll-nudge {
+    animation: none !important;
+  }
+
+  .cn-pointer-spotlight {
+    display: none !important;
+  }
+}

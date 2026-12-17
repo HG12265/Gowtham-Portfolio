@@ -20,15 +20,14 @@ class WebGLErrorBoundary extends Component {
 }
 
 /**
- * Phase 02+ lazy-loading 3D boundary.
+ * Lazy-loading 3D boundary.
  * Guards Three.js / React Three Fiber canvases behind capability detection,
- * reduced-motion rules, React.Suspense, and an error boundary.
- * No heavy 3D scene is mounted in Phase 01.
+ * context-loss state, React.Suspense, and an error boundary.
  */
-export function SceneBoundary({ children, fallback = null }) {
+export function SceneBoundary({ children, fallback = null, forceFallback = false }) {
   const { graphics } = useMotion();
 
-  if (!graphics.supported || graphics.tier === 'fallback') {
+  if (forceFallback || !graphics.supported || graphics.tier === 'fallback') {
     return fallback;
   }
 
