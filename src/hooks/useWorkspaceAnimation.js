@@ -1,9 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ANIMATION_TOKENS, gsap, useGSAP } from '../config/animation';
 import { useMediaQuery } from './useMediaQuery';
 
+const RESTING_ROTATE_X = 2;
+const RESTING_ROTATE_Y = -4;
+
 /**
- * Coordinates the Cinematic Developer Workspace entrance choreography
+ * Coordinates the Cinematic Developer Workspace one-time GSAP entrance
  * and lightweight fine-pointer 3D perspective (without per-frame DOM reads).
  */
 export function useWorkspaceAnimation({
@@ -15,9 +18,11 @@ export function useWorkspaceAnimation({
   isPageVisible,
   isPaused,
 }) {
+  const hasPlayedEntranceRef = useRef(false);
   const hasFinePointer = useMediaQuery('(hover: hover) and (pointer: fine)');
+  const isTabletOrDesktop = useMediaQuery('(min-width: 640px)');
   const enablePointer =
-    hasFinePointer && !reducedMotion && inView && isPageVisible && !isPaused;
+    hasFinePointer && isTabletOrDesktop && !reducedMotion && inView && isPageVisible && !isPaused;
 
   useGSAP(
     () => {
@@ -30,7 +35,7 @@ export function useWorkspaceAnimation({
       const codeLines = root.querySelectorAll('[data-code-line]');
       const floatingItems = root.querySelectorAll('[data-floating-tech]');
 
-      if (reducedMotion) {
+      if (reducedMotion || hasPlayedEntranceRef.current) {
         gsap.set([backdrop, layers, editor, codeLines, floatingItems], {
           opacity: 1,
           y: 0,
@@ -42,6 +47,9 @@ export function useWorkspaceAnimation({
 
       const tl = gsap.timeline({
         defaults: { ease: ANIMATION_TOKENS.easings.cinematic },
+        onComplete: () => {
+          hasPlayedEntranceRef.current = true;
+        },
       });
 
       if (backdrop) {
@@ -55,11 +63,11 @@ export function useWorkspaceAnimation({
       if (layers.length) {
         tl.fromTo(
           layers,
-          { opacity: 0, y: 16 },
+          { opacity: 0, y: 14 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.55,
+            duration: 0.52,
             stagger: 0.08,
             clearProps: 'transform',
           },
@@ -70,12 +78,12 @@ export function useWorkspaceAnimation({
       if (editor) {
         tl.fromTo(
           editor,
-          { opacity: 0, y: 20, scale: 0.96 },
+          { opacity: 0, y: 18, scale: 0.97 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.62,
+            duration: 0.6,
             clearProps: 'transform',
           },
           '-=0.42'
@@ -85,12 +93,12 @@ export function useWorkspaceAnimation({
       if (codeLines.length) {
         tl.fromTo(
           codeLines,
-          { opacity: 0, y: 8 },
+          { opacity: 0, y: 7 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.36,
-            stagger: 0.04,
+            duration: 0.34,
+            stagger: 0.038,
             clearProps: 'transform',
           },
           '-=0.35'
@@ -100,16 +108,16 @@ export function useWorkspaceAnimation({
       if (floatingItems.length) {
         tl.fromTo(
           floatingItems,
-          { opacity: 0, y: 12, scale: 0.94 },
+          { opacity: 0, y: 10, scale: 0.94 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.45,
-            stagger: 0.07,
+            duration: 0.42,
+            stagger: 0.065,
             clearProps: 'transform',
           },
-          '-=0.3'
+          '-=0.28'
         );
       }
     },
@@ -120,11 +128,13 @@ export function useWorkspaceAnimation({
   useEffect(() => {
     const stage = workspaceRef.current;
     const tiltEl = tiltRef.current;
+    if (!tiltEl) return undefined;
 
-    if (!stage || !tiltEl || !enablePointer) {
-      if (tiltEl) {
-        gsap.set(tiltEl, { rotateX: 0, rotateY: 0 });
-      }
+    const restX = !reducedMotion && isTabletOrDesktop ? RESTING_ROTATE_X : 0;
+    const restY = !reducedMotion && isTabletOrDesktop ? RESTING_ROTATE_Y : 0;
+    gsap.set(tiltEl, { rotateX: restX, rotateY: restY });
+
+    if (!stage || !enablePointer) {
       return undefined;
     }
 
@@ -158,14 +168,14 @@ export function useWorkspaceAnimation({
       const clampedX = Math.max(-1, Math.min(1, nx));
       const clampedY = Math.max(-1, Math.min(1, ny));
 
-      rotYTo(clampedX * 4);
-      rotXTo(-clampedY * 3.5);
+      rotYTo(restY + clampedX * 3.5);
+      rotXTo(restX - clampedY * 3.0);
     };
 
     const handleLeave = () => {
       cachedRect = null;
-      rotXTo(0);
-      rotYTo(0);
+      rotXTo(restX);
+      rotYTo(restY);
     };
 
     stage.addEventListener('pointerenter', handleEnter, { passive: true });
@@ -178,7 +188,7 @@ export function useWorkspaceAnimation({
       stage.removeEventListener('pointermove', handleMove);
       stage.removeEventListener('pointerleave', handleLeave);
       window.removeEventListener('resize', handleResize);
-      gsap.set(tiltEl, { rotateX: 0, rotateY: 0 });
+      gsap.set(tiltEl, { rotateX: restX, rotateY: restY });
     };
-  }, [workspaceRef, tiltRef, enablePointer]);
+  }, [workspaceRef, tiltRef, enablePointer, isTabletOrDesktop, reducedMotion]);
 }
