@@ -1,8 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from '../../config/animation';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useMotion } from '../../hooks/useMotion';
-import { usePointerPosition } from '../../hooks/usePointerPosition';
+import { usePageVisibility } from '../../hooks/usePageVisibility';
 
 const AMBIENT_PARTICLES = [
   { left: '14%', top: '26%', size: 2, duration: '8s', delay: '0s' },
@@ -10,80 +8,42 @@ const AMBIENT_PARTICLES = [
   { left: '62%', top: '22%', size: 2, duration: '9.5s', delay: '0.8s' },
   { left: '78%', top: '64%', size: 3, duration: '12s', delay: '2.2s' },
   { left: '86%', top: '34%', size: 2, duration: '10s', delay: '1.1s' },
-  { left: '44%', top: '82%', size: 2, duration: '9s', delay: '2.8s' },
 ];
 
 /**
- * Crimson Noir Atmospheric Backdrop.
- * Layered Jet Black void, subtle cherry-red radial studio glow, smoke gradients,
- * controlled vignette, static grain, minimal ambient particles, and fine-pointer spotlight.
+ * Lightweight Crimson Noir Atmospheric Backdrop.
+ * Uses pure static radial depth, restrained grid, vignette, and optional
+ * CSS-only particles (paused when tab is hidden or reduced-motion is enabled),
+ * with zero per-frame JavaScript ticker callbacks or gradient repaints.
  */
 export function AmbientBackdrop() {
-  const spotlightRef = useRef(null);
   const { reducedMotion } = useMotion();
   const isDesktop = useMediaQuery('(min-width: 768px)');
-  const { pointerRef, enabled: pointerEnabled } = usePointerPosition();
+  const isPageVisible = usePageVisibility();
 
-  useEffect(() => {
-    const el = spotlightRef.current;
-    if (!el || !pointerEnabled) {
-      if (el) el.style.setProperty('--pointer-active', '0');
-      return undefined;
-    }
-
-    let currentX = 50;
-    let currentY = 45;
-    let currentOpacity = 0;
-
-    const tick = () => {
-      const target = pointerRef.current;
-      const targetOpacity = target.active ? 1 : 0;
-
-      currentX += (target.viewportX - currentX) * 0.08;
-      currentY += (target.viewportY - currentY) * 0.08;
-      currentOpacity += (targetOpacity - currentOpacity) * 0.08;
-
-      el.style.setProperty('--pointer-x', `${currentX.toFixed(2)}%`);
-      el.style.setProperty('--pointer-y', `${currentY.toFixed(2)}%`);
-      el.style.setProperty('--pointer-active', currentOpacity.toFixed(3));
-    };
-
-    gsap.ticker.add(tick);
-    return () => {
-      gsap.ticker.remove(tick);
-    };
-  }, [pointerEnabled, pointerRef]);
-
-  const showParticles = isDesktop && !reducedMotion;
+  const showParticles = isDesktop && !reducedMotion && isPageVisible;
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[var(--z-backdrop)] overflow-hidden"
     >
-      {/* Subtle cherry-red studio lighting right-of-center behind 3D sculpture */}
+      {/* Subtle static cherry-red studio wash */}
       <div
-        data-ambient-glow
-        className="absolute -top-32 right-[-12%] h-[30rem] w-[30rem] rounded-full opacity-40 md:top-[-8%] md:right-[-4%] md:h-[46rem] md:w-[46rem]"
+        className="absolute -top-32 right-[-12%] h-[30rem] w-[30rem] rounded-full opacity-35 md:top-[-8%] md:right-[-4%] md:h-[44rem] md:w-[44rem]"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(210, 4, 45, 0.24) 0%, rgba(144, 0, 31, 0.09) 42%, transparent 72%)',
+            'radial-gradient(circle at center, rgba(210, 4, 45, 0.22) 0%, rgba(144, 0, 31, 0.08) 42%, transparent 72%)',
         }}
       />
 
-      {/* Restrained smoke-gray atmospheric depth lower-left */}
+      {/* Restrained smoke-gray depth lower-left */}
       <div
-        className="absolute -bottom-44 left-[-16%] h-[26rem] w-[26rem] rounded-full opacity-30 md:h-[40rem] md:w-[40rem]"
+        className="absolute -bottom-44 left-[-16%] h-[26rem] w-[26rem] rounded-full opacity-25 md:h-[38rem] md:w-[38rem]"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(41, 41, 41, 0.36) 0%, rgba(144, 0, 31, 0.1) 46%, transparent 74%)',
+            'radial-gradient(circle at center, rgba(41, 41, 41, 0.34) 0%, rgba(144, 0, 31, 0.08) 46%, transparent 74%)',
         }}
-      />
-
-      {/* Fine-pointer cherry-red spotlight (desktop fine pointers only) */}
-      <div
-        ref={spotlightRef}
-        className="cn-pointer-spotlight absolute inset-0"
       />
 
       {/* Subtle architectural grid kept understated behind typography */}
@@ -96,7 +56,7 @@ export function AmbientBackdrop() {
         }}
       />
 
-      {/* Restrained ambient particles (desktop & full motion only) */}
+      {/* Minimal ambient particles (desktop & visible tab & full motion only) */}
       {showParticles && (
         <div className="absolute inset-0">
           {AMBIENT_PARTICLES.map((particle, idx) => (
@@ -120,7 +80,7 @@ export function AmbientBackdrop() {
       <div className="cn-vignette absolute inset-0" />
 
       {/* Fine static film grain */}
-      <div className="cn-film-grain absolute inset-0 opacity-55" />
+      <div className="cn-film-grain absolute inset-0 opacity-50" />
     </div>
   );
 }

@@ -1,11 +1,10 @@
-import { Suspense, lazy, useCallback, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useHeroAnimation } from '../hooks/useHeroAnimation';
 import { useInViewport } from '../hooks/useInViewport';
 import { useMotion } from '../hooks/useMotion';
 import { usePageVisibility } from '../hooks/usePageVisibility';
-import { usePointerPosition } from '../hooks/usePointerPosition';
 import { BodyText, Button, MonoLabel } from '../components/common';
 import {
   KineticText,
@@ -13,36 +12,26 @@ import {
   ScrollIndicator,
 } from '../components/animations';
 import { SocialLinks } from '../components/about';
+import { DeveloperWorkspace } from '../components/hero';
 import { Container } from '../components/layout';
-import { SceneBoundary, SceneFallback } from '../components/three';
-
-const LazyHeroScene = lazy(() => import('../components/three/HeroScene'));
 
 /**
- * Refined Phase 04.1 Hero Section.
- * Balances a standard executive developer portfolio layout (left ~58%)
- * with the interactive Three.js Crimson Noir sculpture (right ~42%).
+ * Refined Phase 04.2 Hero Section.
+ * Preserves the approved left-side developer portfolio layout while replacing
+ * the right-side 3D canvas with the lightweight Cinematic Developer Workspace.
  */
 export function HeroSection({ introComplete = true }) {
   const heroRef = useRef(null);
-  const scrollProgressRef = useRef(0);
 
   const { reducedMotion, scrollTo } = useMotion();
-  const { pointerRef } = usePointerPosition();
   const inView = useInViewport(heroRef);
   const isPageVisible = usePageVisibility();
-  const [contextLost, setContextLost] = useState(false);
 
   useHeroAnimation({
     heroRef,
-    scrollProgressRef,
     introComplete,
     reducedMotion,
   });
-
-  const handleContextLost = useCallback(() => {
-    setContextLost(true);
-  }, []);
 
   const handleNavigate = (target) => {
     scrollTo(target, { offset: -20 });
@@ -58,8 +47,8 @@ export function HeroSection({ introComplete = true }) {
       className="cn-hero-viewport relative flex flex-col justify-center overflow-x-clip"
     >
       <Container className="relative z-10 w-full py-5 md:py-8">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-6 lg:gap-10">
-          {/* Left Content Area (~58%) */}
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-10">
+          {/* Preserved Left Content Area (~58%) */}
           <div
             data-hero-content
             className="relative z-20 flex flex-col items-start md:col-span-7"
@@ -164,41 +153,17 @@ export function HeroSection({ introComplete = true }) {
             </div>
           </div>
 
-          {/* Right 3D Sculpture Area (~42%) */}
+          {/* Right Area: Lightweight Cinematic Developer Workspace (~42%) */}
           <div
-            data-hero-sculpture
+            data-hero-workspace
             className="relative z-10 flex items-center justify-center md:col-span-5"
           >
-            {/* Controlled studio halo behind sculpture */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 m-auto h-[72%] w-[72%] rounded-full opacity-50"
-              style={{
-                background:
-                  'radial-gradient(circle at center, rgba(210, 4, 45, 0.22) 0%, rgba(144, 0, 31, 0.08) 46%, transparent 72%)',
-              }}
+            <DeveloperWorkspace
+              introComplete={introComplete}
+              reducedMotion={reducedMotion}
+              inView={inView}
+              isPageVisible={isPageVisible}
             />
-
-            <div
-              aria-hidden="true"
-              className="relative h-[250px] w-full max-w-[310px] sm:h-[310px] sm:max-w-[370px] md:h-[390px] md:max-w-none lg:h-[460px] xl:h-[500px]"
-            >
-              <SceneBoundary
-                forceFallback={contextLost}
-                fallback={<SceneFallback />}
-              >
-                <Suspense fallback={<SceneFallback />}>
-                  <LazyHeroScene
-                    pointerRef={pointerRef}
-                    scrollProgressRef={scrollProgressRef}
-                    inView={inView}
-                    isPageVisible={isPageVisible}
-                    introComplete={introComplete}
-                    onContextLost={handleContextLost}
-                  />
-                </Suspense>
-              </SceneBoundary>
-            </div>
           </div>
         </div>
 

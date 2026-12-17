@@ -73,7 +73,7 @@ export function Navbar() {
         className={cn(
           'fixed inset-x-0 top-0 z-[var(--z-header)] pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color] duration-300 ease-[var(--ease-cinematic)]',
           scrolled
-            ? 'border-b border-[var(--color-hairline)] bg-[var(--color-jet-black)]/88 backdrop-blur-md'
+            ? 'border-b border-[var(--color-hairline)] bg-[var(--color-jet-black)]/96'
             : 'border-b border-transparent bg-transparent'
         )}
       >

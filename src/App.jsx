@@ -7,18 +7,24 @@ import { HeroSection } from './sections/HeroSection';
 import { SkillsSection } from './sections/SkillsSection';
 import { shouldPlayIntro } from './utils/motion';
 
-const LazyDesignSystemPreview = lazy(() =>
-  import('./sections/DesignSystemPreview').then((module) => ({
-    default: module.DesignSystemPreview,
-  }))
-);
+const LazyDesignSystemPreview = import.meta.env.DEV
+  ? lazy(() =>
+      import('./sections/DesignSystemPreview').then((module) => ({
+        default: module.DesignSystemPreview,
+      }))
+    )
+  : null;
 
-function isDesignSystemDevPreview() {
+const LazySculpturePreview = import.meta.env.DEV
+  ? lazy(() => import('./components/three/HeroScene'))
+  : null;
+
+function getDevPreviewMode() {
   if (!import.meta.env.DEV || typeof window === 'undefined') {
-    return false;
+    return null;
   }
   const params = new URLSearchParams(window.location.search);
-  return params.get('preview') === 'design-system';
+  return params.get('preview');
 }
 
 export function App() {
@@ -31,7 +37,9 @@ export function App() {
     setIntroComplete(true);
   }, []);
 
-  if (isDesignSystemDevPreview()) {
+  const devPreview = getDevPreviewMode();
+
+  if (devPreview === 'design-system' && LazyDesignSystemPreview) {
     return (
       <div className="relative min-h-dvh bg-[var(--color-jet-black)] text-[var(--color-primary-text)]">
         <a href="#main-content" className="cn-skip-link">
@@ -43,6 +51,18 @@ export function App() {
             <LazyDesignSystemPreview />
           </Suspense>
         </main>
+      </div>
+    );
+  }
+
+  if (devPreview === 'sculpture' && LazySculpturePreview) {
+    return (
+      <div className="relative flex min-h-dvh items-center justify-center bg-[var(--color-jet-black)] text-[var(--color-primary-text)]">
+        <div className="h-[520px] w-full max-w-[600px]">
+          <Suspense fallback={null}>
+            <LazySculpturePreview introComplete />
+          </Suspense>
+        </div>
       </div>
     );
   }

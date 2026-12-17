@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { ANIMATION_TOKENS, gsap, useGSAP } from '../config/animation';
 import { useMotion } from '../hooks/useMotion';
+import { getGraphicsCapability } from '../utils/webgl';
 import {
   COLOR_TOKENS,
   FOUNDATION_MODULES,
@@ -35,7 +36,8 @@ import { Container, SectionWrapper } from '../components/layout';
  */
 export function DesignSystemPreview() {
   const heroRef = useRef(null);
-  const { reducedMotion, graphics, scrollTo } = useMotion();
+  const { reducedMotion, scrollTo } = useMotion();
+  const [graphics] = useState(() => getGraphicsCapability(reducedMotion));
   const [copiedHex, setCopiedHex] = useState('');
   const [cardVariant, setCardVariant] = useState('interactive');
 

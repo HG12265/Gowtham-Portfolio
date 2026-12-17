@@ -4,6 +4,7 @@ import { MotionProvider } from './context/MotionContext';
 import './styles/tokens.css';
 import './styles/globals.css';
 import './styles/homepage.css';
+import './styles/developer-workspace.css';
 import './styles/about.css';
 import './styles/skills.css';
 import App from './App';

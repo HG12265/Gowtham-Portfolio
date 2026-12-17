@@ -12,7 +12,6 @@
 
 .cn-skills-heading-line {
   display: inline-block;
-  will-change: transform, opacity;
 }
 
 /* Interactive Bento Card subtle pointer illumination */

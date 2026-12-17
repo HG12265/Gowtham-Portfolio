@@ -6,7 +6,6 @@ import { ANIMATION_TOKENS, gsap, useGSAP } from '../config/animation';
  */
 export function useHeroAnimation({
   heroRef,
-  scrollProgressRef,
   introComplete,
   reducedMotion,
 }) {
@@ -23,7 +22,7 @@ export function useHeroAnimation({
       const actions = root.querySelectorAll('[data-hero-actions]');
       const socials = root.querySelector('[data-hero-socials]');
       const scrollCue = root.querySelector('[data-hero-scroll]');
-      const sculpture = root.querySelector('[data-hero-sculpture]');
+      const workspace = root.querySelector('[data-hero-workspace]');
       const content = root.querySelector('[data-hero-content]');
 
       if (reducedMotion) {
@@ -36,7 +35,7 @@ export function useHeroAnimation({
             actions,
             socials,
             scrollCue,
-            sculpture,
+            workspace,
             content,
           ],
           {
@@ -49,7 +48,7 @@ export function useHeroAnimation({
         return;
       }
 
-      // 1. Snappy, Coordinated Hero Entrance
+      // 1. Coordinated Hero Entrance
       const tl = gsap.timeline({
         defaults: { ease: ANIMATION_TOKENS.easings.cinematic },
       });
@@ -95,21 +94,6 @@ export function useHeroAnimation({
         );
       }
 
-      if (sculpture) {
-        tl.fromTo(
-          sculpture,
-          { opacity: 0, scale: 0.95 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.78,
-            ease: 'power3.out',
-            clearProps: 'transform',
-          },
-          '-=0.45'
-        );
-      }
-
       tl.fromTo(
         supporting,
         { y: 14, opacity: 0 },
@@ -120,27 +104,26 @@ export function useHeroAnimation({
           stagger: 0.06,
           clearProps: 'transform',
         },
-        '-=0.58'
-      )
-        .fromTo(
-          actions,
-          { y: 14, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.42,
-            stagger: 0.06,
-            clearProps: 'transform',
-          },
-          '-=0.34'
-        );
+        '-=0.34'
+      ).fromTo(
+        actions,
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.42,
+          stagger: 0.06,
+          clearProps: 'transform',
+        },
+        '-=0.3'
+      );
 
       if (socials) {
         tl.fromTo(
           socials,
           { y: 12, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.38, clearProps: 'transform' },
-          '-=0.26'
+          '-=0.24'
         );
       }
 
@@ -149,7 +132,7 @@ export function useHeroAnimation({
           scrollCue,
           { y: 10, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.35, clearProps: 'transform' },
-          '-=0.22'
+          '-=0.2'
         );
       }
 
@@ -164,17 +147,12 @@ export function useHeroAnimation({
             start: 'top top',
             end: 'bottom top',
             scrub: 0.65,
-            onUpdate: (self) => {
-              if (scrollProgressRef) {
-                scrollProgressRef.current = self.progress;
-              }
-            },
           },
         });
       }
 
-      if (sculpture) {
-        gsap.to(sculpture, {
+      if (workspace) {
+        gsap.to(workspace, {
           y: -22,
           ease: 'none',
           scrollTrigger: {

@@ -18,7 +18,6 @@
 .cn-portrait-media {
   filter: grayscale(20%) contrast(1.06) brightness(0.96);
   transform-origin: center center;
-  will-change: transform;
 }
 
 .cn-portrait-vignette {
@@ -52,7 +51,6 @@
 
 .cn-about-heading-line {
   display: inline-block;
-  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {

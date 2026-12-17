@@ -1,9 +1,9 @@
-# GOWTHAM. — Crimson Noir Portfolio (Phase 04.1)
+# GOWTHAM. — Crimson Noir Portfolio (Phase 04.2)
 
 A custom-engineered, cinematic personal portfolio built around the **Crimson Noir** visual identity.  
-**Current Milestone:** Phase 04.1 — Premium Homepage Refinement & Global Public Content Cleanup (Phases 01–04 foundations preserved).
+**Current Milestone:** Phase 04.2 — Homepage Right-Side Visual Replacement & Performance Optimization (Phases 01–04.1 foundations preserved).
 
-> **Scope Notice:** Phase 04.1 refines the homepage Hero into a balanced professional developer portfolio composition, improves Three.js sculpture lighting and visibility, streamlines navigation, and removes internal verification/phase/edition terminology from all public-facing UI. Projects, Education, Experience, Certifications, Contact, and Resume download belong to Phase 05+ after manual approval.
+> **Scope Notice:** Phase 04.2 replaces the homepage Three.js sculpture with the lightweight **Cinematic Developer Workspace** (`DeveloperWorkspace`, `WorkspaceCode`, `FloatingTechnology`), removes Three.js/React Three Fiber/Drei from the public production bundle, and resolves runtime rendering bottlenecks while preserving the approved Hero left side, About, and Skills sections. Projects, Education, Experience, Certifications, Contact, and Resume download belong to Phase 05+ after manual approval.
 
 ---
 
@@ -69,6 +69,19 @@ Gowtham-Portfolio
 ├── vite.config.js
 └── README.md
 ```
+
+---
+
+## Phase 04.2 Visual Replacement & Performance Summary
+
+- **Cinematic Developer Workspace (`src/components/hero/`):** Replaced the public Hero 3D canvas with a lightweight CSS/SVG/GSAP floating `developer.js` editor (`DeveloperWorkspace.jsx`, `WorkspaceCode.jsx`, `FloatingTechnology.jsx`, `developer-workspace.css`) displaying illustrative syntax-highlighted Crimson Noir branding code, layered dark depth planes, four self-hosted SVG technology badges (`React.js`, `Node.js`, `Python`, `MySQL`), cached-rect fine-pointer 3D tilt (`±4deg`, zero per-frame DOM layout reads), and a workspace motion pause/resume button.
+- **Public Three.js Removal & Dev Isolation:** Removed `HeroScene` from `HeroSection.jsx` and gated `?preview=sculpture` and `?preview=design-system` behind `import.meta.env.DEV` in `App.jsx`, eliminating `984+ kB` of WebGL/R3F/Drei vendor chunks from production `dist/`.
+- **Runtime Bottlenecks Resolved:**
+  - Removed synchronous WebGL context creation (`getGraphicsCapability()`) from `MotionContext.jsx` on public homepage mount.
+  - Replaced `AmbientBackdrop.jsx`'s continuous 60fps `gsap.ticker` CSS-variable radial-gradient repaint loop with pure static CSS layers and visibility-paused particles.
+  - Removed expensive fixed-header `backdrop-blur-md` compositor blurring in `Navbar.jsx`.
+  - Removed permanent `will-change` declarations on static headings and portrait media.
+  - Added constrained-device fallback (`hardwareConcurrency <= 2` or `deviceMemory <= 2`) in `MotionContext.jsx` and offscreen/visibility pause controls in `useWorkspaceAnimation.js`.
 
 ---
 

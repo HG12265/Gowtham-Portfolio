@@ -1,5 +1,6 @@
-import { Component, Suspense } from 'react';
+import { Component, Suspense, useState } from 'react';
 import { useMotion } from '../../hooks/useMotion';
+import { getGraphicsCapability } from '../../utils/webgl';
 
 class WebGLErrorBoundary extends Component {
   constructor(props) {
@@ -20,12 +21,12 @@ class WebGLErrorBoundary extends Component {
 }
 
 /**
- * Lazy-loading 3D boundary.
- * Guards Three.js / React Three Fiber canvases behind capability detection,
- * context-loss state, React.Suspense, and an error boundary.
+ * Lazy-loading 3D boundary (used only for dev-only 3D reference previews).
+ * Evaluates WebGL capability lazily when mounted rather than on public homepage load.
  */
 export function SceneBoundary({ children, fallback = null, forceFallback = false }) {
-  const { graphics } = useMotion();
+  const { reducedMotion } = useMotion();
+  const [graphics] = useState(() => getGraphicsCapability(reducedMotion));
 
   if (forceFallback || !graphics.supported || graphics.tier === 'fallback') {
     return fallback;
