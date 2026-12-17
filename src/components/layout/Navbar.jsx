@@ -95,7 +95,7 @@ export function Navbar() {
             <div className="flex flex-col">
               <span className="font-[var(--font-display)] text-sm font-bold tracking-[0.06em] text-[var(--color-primary-text)]">
                 {PORTFOLIO_DATA.brand.name}
-                <span className="text-[var(--color-cherry-red)]">.</span>
+                <span className="text-[var(--color-highlight-red)]">.</span>
               </span>
               <MonoLabel tone="muted" className="hidden text-[10px] sm:block">
                 {PORTFOLIO_DATA.brand.identityLabel}

@@ -53,7 +53,7 @@ export function HeroSection({ introComplete = true }) {
       aria-labelledby="hero-heading"
       className="cn-hero-viewport relative flex items-center overflow-x-clip"
     >
-      <Container className="relative z-10 w-full py-8 md:py-12">
+      <Container className="relative z-10 w-full py-6 md:py-10">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-4">
           {/* Left Editorial Typography Column */}
           <div
@@ -131,7 +131,7 @@ export function HeroSection({ introComplete = true }) {
           {/* Right / Mobile-Framed 3D Sculpture Stage */}
           <div
             data-hero-sculpture
-            className="relative z-10 flex flex-col items-center justify-center md:col-span-5 lg:col-span-6 lg:-ml-14 xl:-ml-20"
+            className="relative z-10 flex flex-col items-center justify-center md:col-span-5 lg:col-span-5"
           >
             {/* Controlled studio halo behind sculpture */}
             <div
@@ -145,7 +145,7 @@ export function HeroSection({ introComplete = true }) {
 
             <div
               aria-hidden="true"
-              className="relative h-[270px] w-full max-w-[340px] sm:h-[330px] sm:max-w-[400px] md:h-[420px] md:max-w-none lg:h-[540px] xl:h-[600px]"
+              className="relative h-[270px] w-full max-w-[340px] sm:h-[330px] sm:max-w-[400px] md:h-[400px] md:max-w-none lg:h-[490px] lg:w-[112%] lg:-ml-8 xl:h-[540px] xl:w-[116%] xl:-ml-12"
             >
               <SceneBoundary
                 forceFallback={contextLost}

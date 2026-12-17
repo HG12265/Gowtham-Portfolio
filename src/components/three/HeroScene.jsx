@@ -41,7 +41,7 @@ export default function HeroScene({
     <Canvas
       dpr={isMobile ? [1, 1.5] : [1, 2]}
       frameloop={isContinuous ? 'always' : 'demand'}
-      camera={{ position: [0, 0, 5.4], fov: 38, near: 0.1, far: 30 }}
+      camera={{ position: [0, 0, 5.9], fov: 38, near: 0.1, far: 30 }}
       gl={{
         antialias: true,
         alpha: true,
