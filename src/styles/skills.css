@@ -1,0 +1,155 @@
+/* ==========================================================================
+   CRIMSON NOIR — PHASE 04 INTERACTIVE SKILLS & ARCHITECTURE STYLES
+   ========================================================================== */
+
+.cn-skills-section {
+  scroll-margin-top: 72px;
+}
+
+.cn-skills-heading-mask {
+  overflow: hidden;
+}
+
+.cn-skills-heading-line {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Interactive Bento Card subtle pointer illumination */
+.cn-bento-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-elevated-surface);
+  border: 1px solid var(--color-muted-border);
+  box-shadow: var(--shadow-surface);
+  transition:
+    border-color 260ms var(--ease-cinematic),
+    box-shadow 260ms var(--ease-cinematic),
+    background-color 260ms var(--ease-cinematic);
+}
+
+.cn-bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--card-glow-active, 0);
+  background: radial-gradient(
+    360px circle at var(--card-mx, 50%) var(--card-my, 50%),
+    rgba(210, 4, 45, 0.11),
+    transparent 68%
+  );
+  transition: opacity 280ms var(--ease-cinematic);
+}
+
+.cn-bento-card:hover,
+.cn-bento-card:focus-within {
+  border-color: var(--color-cherry-border);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Synchronized Orbit Ring + Counter-Rotating Upright Nodes */
+@keyframes cnOrbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cnOrbitCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.cn-orbit-ring-cw {
+  animation: cnOrbitCW 48s linear infinite;
+}
+
+.cn-orbit-counter-cw {
+  animation: cnOrbitCCW 48s linear infinite;
+}
+
+.cn-orbit-ring-ccw {
+  animation: cnOrbitCCW 68s linear infinite;
+}
+
+.cn-orbit-counter-ccw {
+  animation: cnOrbitCW 68s linear infinite;
+}
+
+.cn-orbit-paused .cn-orbit-ring-cw,
+.cn-orbit-paused .cn-orbit-counter-cw,
+.cn-orbit-paused .cn-orbit-ring-ccw,
+.cn-orbit-paused .cn-orbit-counter-ccw {
+  animation-play-state: paused !important;
+}
+
+/* Seamless Technology Marquee */
+@keyframes cnMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cn-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cnMarqueeScroll 42s linear infinite;
+  will-change: transform;
+}
+
+.cn-marquee-paused .cn-marquee-track {
+  animation-play-state: paused !important;
+}
+
+/* Architectural Request-Response Data Pulse */
+@keyframes cnDataPulse {
+  0% {
+    transform: translateX(-10%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+}
+
+.cn-data-pulse {
+  animation: cnDataPulse 2.8s var(--ease-cinematic) infinite;
+}
+
+.cn-data-pulse-paused .cn-data-pulse {
+  animation-play-state: paused !important;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-orbit-ring-cw,
+  .cn-orbit-counter-cw,
+  .cn-orbit-ring-ccw,
+  .cn-orbit-counter-ccw,
+  .cn-marquee-track,
+  .cn-data-pulse {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .cn-bento-card::before {
+    display: none !important;
+  }
+}

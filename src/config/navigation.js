@@ -25,7 +25,7 @@ export const NAV_ITEMS = [
     index: '03',
     label: 'Skills',
     href: '#skills',
-    enabled: false,
+    enabled: true,
     phase: '04',
   },
   {

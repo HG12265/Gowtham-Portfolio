@@ -4,6 +4,7 @@ import { AmbientBackdrop, Navbar } from './components/layout';
 import { useMotion } from './hooks/useMotion';
 import { AboutSection } from './sections/AboutSection';
 import { HeroSection } from './sections/HeroSection';
+import { SkillsSection } from './sections/SkillsSection';
 import { shouldPlayIntro } from './utils/motion';
 
 const LazyDesignSystemPreview = lazy(() =>
@@ -61,6 +62,7 @@ export function App() {
       <main id="main-content" tabIndex={-1} className="outline-none">
         <HeroSection introComplete={introComplete} />
         <AboutSection />
+        <SkillsSection />
       </main>
     </div>
   );

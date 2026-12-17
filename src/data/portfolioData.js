@@ -1,18 +1,18 @@
 /**
- * Centralized Portfolio Content & Verified Personal Data (Phase 03)
- * Primary factual source: Verified resume-derived profile supplied in Phase 03.
+ * Centralized Portfolio Content & Verified Personal Data (Phase 04)
+ * Primary factual source: Verified resume-derived profile & technical capabilities.
  * Supplementary references: itsgowtham.vercel.app, LinkedIn, GitHub.
  *
- * Note: Future Phase 04-07 sections (Skills, Projects, Education, Experience,
- * Certifications, Achievements, Leadership) are stored here in centralized form
- * only and are intentionally NOT rendered until their respective phases.
+ * Note: Future Phase 05-08 sections (Projects, Education, Experience,
+ * Certifications, Achievements, Leadership, Contact) are stored here in centralized
+ * form only and are intentionally NOT rendered as full sections yet.
  */
 export const PORTFOLIO_DATA = {
   brand: {
     name: 'GOWTHAM',
     monogram: 'G',
     identityLabel: 'CRIMSON NOIR',
-    editionLabel: 'PORTFOLIO // EDITION 03',
+    editionLabel: 'PORTFOLIO // EDITION 04',
   },
   preloader: {
     label: 'CRIMSON NOIR',
@@ -76,6 +76,23 @@ export const PORTFOLIO_DATA = {
       caption: 'SALEM · TAMIL NADU · INDIA',
     },
   },
+  skillsSection: {
+    sectionIndex: '03 — TECHNICAL CAPABILITIES',
+    heading: 'The technology arsenal.',
+    tagline: 'The tools behind the experience.',
+    description:
+      'From responsive interfaces to backend services and database-driven systems, my technical toolkit supports the development of reliable and scalable web applications.',
+    secondaryLabel: 'ENGINEERED WITH PURPOSE.',
+    orbitCoreLabel: 'TECH CORE',
+    detailHeading: 'TECHNOLOGY PROFILE',
+    architecture: {
+      heading: 'From interface to infrastructure.',
+      description:
+        'A connected view of the technologies behind full-stack application development.',
+      disclaimer:
+        'Conceptual full-stack request-response architecture; individual projects combine subsets tailored to their requirements.',
+    },
+  },
   socialLinks: [
     {
       id: 'github',
@@ -104,8 +121,305 @@ export const PORTFOLIO_DATA = {
   ],
 
   /* ========================================================================
-     FUTURE PHASE DATA (CENTRALIZED FOR PHASE 04–07 — NOT RENDERED IN PHASE 03)
+     VERIFIED TECHNICAL SKILLS (PHASE 04 AUTHORITATIVE SOURCE — 15 CAPABILITIES)
      ======================================================================== */
+  skillCategories: [
+    {
+      id: 'programming',
+      index: '01',
+      filterLabel: 'Programming',
+      title: 'Programming',
+      description: 'Core general-purpose language foundation for backend logic and tooling.',
+      bentoClass: 'lg:col-span-5',
+    },
+    {
+      id: 'frontend',
+      index: '02',
+      filterLabel: 'Frontend',
+      title: 'Frontend Development',
+      description: 'Component interfaces, semantic structure, and responsive visual styling.',
+      bentoClass: 'lg:col-span-7',
+    },
+    {
+      id: 'backend',
+      index: '03',
+      filterLabel: 'Backend',
+      title: 'Backend Development',
+      description: 'Server runtimes, web frameworks, and structured API communication.',
+      bentoClass: 'lg:col-span-7',
+    },
+    {
+      id: 'databases',
+      index: '04',
+      filterLabel: 'Databases',
+      title: 'Databases',
+      description: 'Relational schemas and flexible document-oriented data persistence.',
+      bentoClass: 'lg:col-span-5',
+    },
+    {
+      id: 'devtools',
+      index: '05',
+      filterLabel: 'Dev Tools',
+      title: 'Development & Deployment',
+      description: 'Version control, collaborative workflows, containerization, and hosting.',
+      bentoClass: 'lg:col-span-12',
+    },
+  ],
+  skillsList: [
+    {
+      id: 'python',
+      name: 'Python',
+      category: 'programming',
+      shortDescription: 'Backend application development and general-purpose programming.',
+      icon: '/images/technologies/python.svg',
+      iconAlt: 'Python logo',
+      fallbackGlyph: 'PY',
+      brandTint: '#3776AB',
+      relatedProjectIds: ['cs-pg-entrance-portal', 'periyar-phd-entrance-portal'],
+      source: 'Resume-verified technical skill and FastAPI examination portals',
+      displayOrder: 1,
+      officialDocumentationUrl: 'https://docs.python.org/3/',
+      orbitRing: 1,
+      orbitFeatured: true,
+    },
+    {
+      id: 'react',
+      name: 'React.js',
+      category: 'frontend',
+      shortDescription: 'Component-based development of responsive and interactive user interfaces.',
+      icon: '/images/technologies/react.svg',
+      iconAlt: 'React.js logo',
+      fallbackGlyph: 'RE',
+      brandTint: '#61DAFB',
+      relatedProjectIds: [
+        'cs-pg-entrance-portal',
+        'periyar-phd-entrance-portal',
+        'cs-mentor-mentee-system',
+      ],
+      source: 'Resume-verified technical skill and university web portals',
+      displayOrder: 2,
+      officialDocumentationUrl: 'https://react.dev/',
+      orbitRing: 1,
+      orbitFeatured: true,
+    },
+    {
+      id: 'nextjs',
+      name: 'Next.js',
+      category: 'frontend',
+      shortDescription: 'React-based development of structured web applications.',
+      icon: '/images/technologies/nextjs.svg',
+      iconAlt: 'Next.js logo',
+      fallbackGlyph: 'NX',
+      brandTint: '#F5F5F5',
+      relatedProjectIds: ['periyar-academic-portal'],
+      source: 'Resume-verified project technology (Periyar University Academic Portal)',
+      displayOrder: 3,
+      officialDocumentationUrl: 'https://nextjs.org/docs',
+      orbitRing: 1,
+      orbitFeatured: true,
+    },
+    {
+      id: 'html',
+      name: 'HTML',
+      category: 'frontend',
+      shortDescription: 'Semantic structure and organization of web content.',
+      icon: '/images/technologies/html.svg',
+      iconAlt: 'HTML5 logo',
+      fallbackGlyph: 'H5',
+      brandTint: '#E34F26',
+      relatedProjectIds: [],
+      source: 'Resume-verified frontend capability',
+      displayOrder: 4,
+      officialDocumentationUrl: 'https://developer.mozilla.org/en-US/docs/Web/HTML',
+      orbitRing: null,
+      orbitFeatured: false,
+    },
+    {
+      id: 'css',
+      name: 'CSS',
+      category: 'frontend',
+      shortDescription: 'Responsive layouts, visual styling, and interface presentation.',
+      icon: '/images/technologies/css.svg',
+      iconAlt: 'CSS3 logo',
+      fallbackGlyph: 'C3',
+      brandTint: '#1572B6',
+      relatedProjectIds: [],
+      source: 'Resume-verified frontend capability',
+      displayOrder: 5,
+      officialDocumentationUrl: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
+      orbitRing: null,
+      orbitFeatured: false,
+    },
+    {
+      id: 'nodejs',
+      name: 'Node.js',
+      category: 'backend',
+      shortDescription: 'Server-side JavaScript runtime for backend application development.',
+      icon: '/images/technologies/nodejs.svg',
+      iconAlt: 'Node.js logo',
+      fallbackGlyph: 'ND',
+      brandTint: '#5FA04E',
+      relatedProjectIds: ['periyar-academic-portal', 'cs-mentor-mentee-system'],
+      source: 'Resume-verified backend runtime and university systems',
+      displayOrder: 6,
+      officialDocumentationUrl: 'https://nodejs.org/en/docs',
+      orbitRing: 2,
+      orbitFeatured: true,
+    },
+    {
+      id: 'expressjs',
+      name: 'Express.js',
+      category: 'backend',
+      shortDescription: 'Backend routing, middleware, and RESTful service development.',
+      icon: '/images/technologies/expressjs.svg',
+      iconAlt: 'Express.js logo',
+      fallbackGlyph: 'EX',
+      brandTint: '#A1A1AA',
+      relatedProjectIds: ['periyar-academic-portal', 'cs-mentor-mentee-system'],
+      source: 'Resume-verified backend framework',
+      displayOrder: 7,
+      officialDocumentationUrl: 'https://expressjs.com/',
+      orbitRing: null,
+      orbitFeatured: false,
+    },
+    {
+      id: 'fastapi',
+      name: 'FastAPI',
+      category: 'backend',
+      shortDescription: 'Python-based API development for web applications.',
+      icon: '/images/technologies/fastapi.svg',
+      iconAlt: 'FastAPI logo',
+      fallbackGlyph: 'FA',
+      brandTint: '#009688',
+      relatedProjectIds: ['cs-pg-entrance-portal', 'periyar-phd-entrance-portal'],
+      source: 'Resume-verified Python API framework in examination portals',
+      displayOrder: 8,
+      officialDocumentationUrl: 'https://fastapi.tiangolo.com/',
+      orbitRing: 1,
+      orbitFeatured: true,
+    },
+    {
+      id: 'restful-apis',
+      name: 'RESTful APIs',
+      category: 'backend',
+      shortDescription:
+        'Structured communication between frontend applications and backend services.',
+      icon: '/images/technologies/restful-apis.svg',
+      iconAlt: 'RESTful APIs architectural symbol',
+      fallbackGlyph: 'API',
+      brandTint: '#D2042D',
+      isArchitecturalCapability: true,
+      relatedProjectIds: [],
+      source: 'Resume-verified architectural capability',
+      displayOrder: 9,
+      officialDocumentationUrl: null,
+      orbitRing: null,
+      orbitFeatured: false,
+    },
+    {
+      id: 'mysql',
+      name: 'MySQL',
+      category: 'databases',
+      shortDescription: 'Relational database management and structured application data.',
+      icon: '/images/technologies/mysql.svg',
+      iconAlt: 'MySQL logo',
+      fallbackGlyph: 'SQL',
+      brandTint: '#4479A1',
+      relatedProjectIds: [
+        'periyar-academic-portal',
+        'cs-pg-entrance-portal',
+        'periyar-phd-entrance-portal',
+        'cs-mentor-mentee-system',
+      ],
+      source: 'Resume-verified relational database across four projects',
+      displayOrder: 10,
+      officialDocumentationUrl: 'https://dev.mysql.com/doc/',
+      orbitRing: 2,
+      orbitFeatured: true,
+    },
+    {
+      id: 'mongodb',
+      name: 'MongoDB',
+      category: 'databases',
+      shortDescription: 'Document-oriented database technology for flexible data structures.',
+      icon: '/images/technologies/mongodb.svg',
+      iconAlt: 'MongoDB logo',
+      fallbackGlyph: 'MDB',
+      brandTint: '#47A248',
+      relatedProjectIds: [],
+      source: 'Resume-verified database skill',
+      displayOrder: 11,
+      officialDocumentationUrl: 'https://www.mongodb.com/docs/',
+      orbitRing: 2,
+      orbitFeatured: true,
+    },
+    {
+      id: 'git',
+      name: 'Git',
+      category: 'devtools',
+      shortDescription: 'Version control and source-code change management.',
+      icon: '/images/technologies/git.svg',
+      iconAlt: 'Git logo',
+      fallbackGlyph: 'GIT',
+      brandTint: '#F05032',
+      relatedProjectIds: [],
+      source: 'Resume-verified version control tool',
+      displayOrder: 12,
+      officialDocumentationUrl: 'https://git-scm.com/doc',
+      orbitRing: null,
+      orbitFeatured: false,
+    },
+    {
+      id: 'github',
+      name: 'GitHub',
+      category: 'devtools',
+      shortDescription: 'Source-code hosting and collaborative development workflows.',
+      icon: '/images/technologies/github.svg',
+      iconAlt: 'GitHub logo',
+      fallbackGlyph: 'GH',
+      brandTint: '#F5F5F5',
+      relatedProjectIds: [],
+      source: 'Resume-verified collaboration platform',
+      displayOrder: 13,
+      officialDocumentationUrl: 'https://docs.github.com/',
+      orbitRing: null,
+      orbitFeatured: false,
+    },
+    {
+      id: 'docker',
+      name: 'Docker',
+      category: 'devtools',
+      shortDescription: 'Container-based development and application packaging.',
+      icon: '/images/technologies/docker.svg',
+      iconAlt: 'Docker logo',
+      fallbackGlyph: 'DKR',
+      brandTint: '#2496ED',
+      relatedProjectIds: [],
+      source: 'Resume-verified containerization tool',
+      displayOrder: 14,
+      officialDocumentationUrl: 'https://docs.docker.com/',
+      orbitRing: 2,
+      orbitFeatured: true,
+    },
+    {
+      id: 'cpanel',
+      name: 'cPanel',
+      category: 'devtools',
+      shortDescription: 'Web hosting and deployment management.',
+      icon: '/images/technologies/cpanel.svg',
+      iconAlt: 'cPanel logo',
+      fallbackGlyph: 'CP',
+      brandTint: '#FF6C2C',
+      relatedProjectIds: [],
+      source: 'Resume-verified hosting management tool',
+      displayOrder: 15,
+      officialDocumentationUrl: 'https://docs.cpanel.net/',
+      orbitRing: null,
+      orbitFeatured: false,
+    },
+  ],
+
+  /* Legacy Phase 03 grouped view kept synced with authoritative skillsList */
   skills: {
     programming: ['Python'],
     frontend: ['React.js', 'Next.js', 'HTML', 'CSS'],
@@ -113,6 +427,10 @@ export const PORTFOLIO_DATA = {
     databases: ['MySQL', 'MongoDB'],
     toolingAndDeployment: ['Git', 'GitHub', 'Docker', 'cPanel'],
   },
+
+  /* ========================================================================
+     FUTURE PHASE DATA (CENTRALIZED FOR PHASE 05–08 — NOT RENDERED AS FULL SECTIONS)
+     ======================================================================== */
   featuredProjects: [
     {
       id: 'periyar-academic-portal',
@@ -241,6 +559,18 @@ export const PORTFOLIO_DATA = {
     },
   ],
 };
+
+export const SKILLS_BY_ID = Object.fromEntries(
+  PORTFOLIO_DATA.skillsList.map((skill) => [skill.id, skill])
+);
+
+export const PROJECTS_BY_ID = Object.fromEntries(
+  PORTFOLIO_DATA.featuredProjects.map((project) => [project.id, project])
+);
+
+export const CATEGORIES_BY_ID = Object.fromEntries(
+  PORTFOLIO_DATA.skillCategories.map((category) => [category.id, category])
+);
 
 export const ABOUT_HIGHLIGHTS = [
   {
