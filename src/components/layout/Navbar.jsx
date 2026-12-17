@@ -92,21 +92,18 @@ export function Navbar() {
               size="sm"
               className="transition-colors duration-200 group-hover:border-[var(--color-cherry-red)]"
             />
-            <div className="flex flex-col">
-              <span className="font-[var(--font-display)] text-sm font-bold tracking-[0.06em] text-[var(--color-primary-text)]">
+            <div className="flex items-baseline">
+              <span className="font-[var(--font-display)] text-base font-bold tracking-[-0.02em] text-[var(--color-primary-text)]">
                 {PORTFOLIO_DATA.brand.name}
                 <span className="text-[var(--color-highlight-red)]">.</span>
               </span>
-              <MonoLabel tone="muted" className="hidden text-[10px] sm:block">
-                {PORTFOLIO_DATA.brand.identityLabel}
-              </MonoLabel>
             </div>
           </a>
 
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-7 md:flex"
+            className="hidden items-center gap-8 md:flex"
           >
             {ACTIVE_NAV_ITEMS.map((item) => {
               const isCurrent = activeSection === item.id;
@@ -149,11 +146,6 @@ export function Navbar() {
                 </a>
               );
             })}
-
-            <span className="h-4 w-px bg-[var(--color-muted-border)]" aria-hidden="true" />
-            <MonoLabel tone="muted" className="text-[11px]">
-              {PORTFOLIO_DATA.brand.editionLabel}
-            </MonoLabel>
           </nav>
 
           {/* Mobile Menu Trigger */}

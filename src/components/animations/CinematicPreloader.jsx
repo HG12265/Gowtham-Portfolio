@@ -172,7 +172,7 @@ export function CinematicPreloader({ onComplete }) {
       data-preloader-root
       role="dialog"
       aria-modal="true"
-      aria-label="Exhibition intro sequence"
+      aria-label="Portfolio intro sequence"
       className="fixed inset-0 z-[var(--z-preloader)] flex flex-col justify-between bg-[var(--color-jet-black)] px-6 py-8 sm:px-10 sm:py-10"
     >
       {/* Subtle cherry-red studio wash */}
@@ -225,7 +225,7 @@ export function CinematicPreloader({ onComplete }) {
 
       {/* Bottom Status */}
       <div className="relative z-10 flex items-center justify-between text-xs">
-        <MonoLabel tone="muted">{PORTFOLIO_DATA.brand.editionLabel}</MonoLabel>
+        <MonoLabel tone="muted">FULL STACK DEVELOPER</MonoLabel>
         <MonoLabel tone="muted">{PORTFOLIO_DATA.preloader.statusReady}</MonoLabel>
       </div>
     </div>

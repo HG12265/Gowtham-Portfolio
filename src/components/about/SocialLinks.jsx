@@ -1,4 +1,5 @@
 import { ArrowUpRight, GitBranch, Globe, Mail } from 'lucide-react';
+import { cn } from '../../utils/cn';
 import { MonoLabel } from '../common';
 
 const SOCIAL_ICON_MAP = {
@@ -8,21 +9,55 @@ const SOCIAL_ICON_MAP = {
 };
 
 /**
- * Verified Social & Direct Contact Links.
- * Uses only confirmed GitHub, LinkedIn, and Email destinations with safe rel attributes.
+ * Social & Direct Contact Links.
+ * Supports 'default' (surface button cards for About) and 'minimal' (clean inline links for Hero).
  */
-export function SocialLinks({ links = [] }) {
+export function SocialLinks({ links = [], variant = 'default', className }) {
   if (!links.length) {
     return null;
   }
 
+  const isMinimal = variant === 'minimal';
+
   return (
-    <div data-social-group className="flex flex-wrap items-center gap-3">
+    <div
+      data-social-group
+      className={cn(
+        'flex flex-wrap items-center',
+        isMinimal ? 'gap-x-5 gap-y-2' : 'gap-3',
+        className
+      )}
+    >
       {links.map((link) => {
         const Icon = SOCIAL_ICON_MAP[link.id] || ArrowUpRight;
         const externalProps = link.external
           ? { target: '_blank', rel: 'noopener noreferrer' }
           : {};
+
+        if (isMinimal) {
+          return (
+            <a
+              key={link.id}
+              data-social-item
+              href={link.href}
+              aria-label={link.ariaLabel || link.label}
+              className="group inline-flex min-h-[44px] items-center gap-2 border-b border-transparent py-1.5 text-[var(--color-secondary-text)] transition-[color,border-color] duration-200 hover:border-[var(--color-cherry-red)] hover:text-[var(--color-primary-text)]"
+              {...externalProps}
+            >
+              <Icon
+                className="h-4 w-4 text-[var(--color-cherry-red)] transition-colors group-hover:text-[var(--color-highlight-red)]"
+                aria-hidden="true"
+              />
+              <span className="font-[var(--font-sans)] text-sm font-medium">
+                {link.label}
+              </span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                aria-hidden="true"
+              />
+            </a>
+          );
+        }
 
         return (
           <a

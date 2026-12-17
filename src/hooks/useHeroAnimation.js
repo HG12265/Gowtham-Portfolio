@@ -1,7 +1,7 @@
 import { ANIMATION_TOKENS, gsap, useGSAP } from '../config/animation';
 
 /**
- * Coordinates the Hero entrance choreography (synchronized with preloader completion)
+ * Coordinates the refined Hero entrance choreography (synchronized with preloader completion)
  * and the reversible ScrollTrigger exit parallax as the user scrolls downward.
  */
 export function useHeroAnimation({
@@ -18,80 +18,146 @@ export function useHeroAnimation({
       const eyebrow = root.querySelectorAll('[data-hero-eyebrow]');
       const chars = root.querySelectorAll('[data-kinetic-char]');
       const titleWrap = root.querySelector('[data-hero-title-wrap]');
+      const designation = root.querySelector('[data-hero-designation]');
       const supporting = root.querySelectorAll('[data-hero-supporting]');
       const actions = root.querySelectorAll('[data-hero-actions]');
+      const socials = root.querySelector('[data-hero-socials]');
+      const scrollCue = root.querySelector('[data-hero-scroll]');
       const sculpture = root.querySelector('[data-hero-sculpture]');
       const content = root.querySelector('[data-hero-content]');
 
       if (reducedMotion) {
-        gsap.set([eyebrow, chars, supporting, actions, sculpture, content], {
-          opacity: 1,
-          y: 0,
-          yPercent: 0,
-          clearProps: 'transform,letterSpacing',
-        });
+        gsap.set(
+          [
+            eyebrow,
+            chars,
+            designation,
+            supporting,
+            actions,
+            socials,
+            scrollCue,
+            sculpture,
+            content,
+          ],
+          {
+            opacity: 1,
+            y: 0,
+            yPercent: 0,
+            clearProps: 'transform,letterSpacing',
+          }
+        );
         return;
       }
 
-      // 1. Coordinated Hero Entrance
+      // 1. Snappy, Coordinated Hero Entrance
       const tl = gsap.timeline({
         defaults: { ease: ANIMATION_TOKENS.easings.cinematic },
       });
 
       tl.fromTo(
         eyebrow,
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, clearProps: 'transform' }
-      )
-        .fromTo(
-          chars,
-          { yPercent: 115, opacity: 0 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.72,
-            stagger: 0.04,
-            ease: 'power4.out',
-            clearProps: 'transform',
-          },
-          '-=0.35'
-        );
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.38, clearProps: 'transform' }
+      ).fromTo(
+        chars,
+        { yPercent: 108, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.56,
+          stagger: 0.032,
+          ease: 'power4.out',
+          clearProps: 'transform',
+        },
+        '-=0.24'
+      );
 
       if (titleWrap) {
         tl.fromTo(
           titleWrap,
-          { letterSpacing: '0.02em' },
-          { letterSpacing: '-0.045em', duration: 0.85, ease: 'power3.out', clearProps: 'letterSpacing' },
+          { letterSpacing: '0.01em' },
+          {
+            letterSpacing: '-0.03em',
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'letterSpacing',
+          },
           '<'
+        );
+      }
+
+      if (designation) {
+        tl.fromTo(
+          designation,
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, clearProps: 'transform' },
+          '-=0.38'
         );
       }
 
       if (sculpture) {
         tl.fromTo(
           sculpture,
-          { opacity: 0, scale: 0.94 },
-          { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out', clearProps: 'transform' },
-          '-=0.65'
+          { opacity: 0, scale: 0.95 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.78,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          },
+          '-=0.45'
         );
       }
 
       tl.fromTo(
         supporting,
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, clearProps: 'transform' },
-        '-=0.55'
-      ).fromTo(
-        actions,
-        { y: 16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, clearProps: 'transform' },
-        '-=0.38'
-      );
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          stagger: 0.06,
+          clearProps: 'transform',
+        },
+        '-=0.58'
+      )
+        .fromTo(
+          actions,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.42,
+            stagger: 0.06,
+            clearProps: 'transform',
+          },
+          '-=0.34'
+        );
+
+      if (socials) {
+        tl.fromTo(
+          socials,
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.38, clearProps: 'transform' },
+          '-=0.26'
+        );
+      }
+
+      if (scrollCue) {
+        tl.fromTo(
+          scrollCue,
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.35, clearProps: 'transform' },
+          '-=0.22'
+        );
+      }
 
       // 2. Reversible ScrollTrigger Hero Exit
       if (content) {
         gsap.to(content, {
-          y: -44,
-          opacity: 0.3,
+          y: -36,
+          opacity: 0.35,
           ease: 'none',
           scrollTrigger: {
             trigger: root,
@@ -109,7 +175,7 @@ export function useHeroAnimation({
 
       if (sculpture) {
         gsap.to(sculpture, {
-          y: -26,
+          y: -22,
           ease: 'none',
           scrollTrigger: {
             trigger: root,

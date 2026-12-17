@@ -1,32 +1,32 @@
 /* ==========================================================================
-   CRIMSON NOIR — PHASE 02 HOMEPAGE & KINETIC ANIMATION STYLES
+   CRIMSON NOIR — PHASE 04.1 REFINED HOMEPAGE & KINETIC ANIMATION STYLES
    ========================================================================== */
 
 .cn-hero-viewport {
   min-height: 100vh;
   min-height: 100svh;
   padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 .cn-hero-title {
-  font-size: clamp(3rem, 11.5vw, 8.75rem);
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.85rem, 6.4vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 
-@media (min-width: 768px) {
-  .cn-hero-title {
-    font-size: clamp(4.5rem, 9.2vw, 8.75rem);
-  }
+.cn-hero-designation {
+  font-size: clamp(1.5rem, 2.65vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .cn-char-mask {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 .cn-char-inner {
@@ -49,8 +49,8 @@
   opacity: var(--pointer-active, 0);
   background: radial-gradient(
     520px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    rgba(210, 4, 45, 0.11),
-    rgba(144, 0, 31, 0.04) 40%,
+    rgba(210, 4, 45, 0.1),
+    rgba(144, 0, 31, 0.035) 40%,
     transparent 70%
   );
   transition: opacity 420ms var(--ease-cinematic);

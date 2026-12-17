@@ -9,14 +9,13 @@
  */
 export const PORTFOLIO_DATA = {
   brand: {
-    name: 'GOWTHAM',
+    name: 'Gowtham',
     monogram: 'G',
     identityLabel: 'CRIMSON NOIR',
-    editionLabel: 'PORTFOLIO // EDITION 04',
   },
   preloader: {
-    label: 'CRIMSON NOIR',
-    statusReady: 'EXHIBITION READY',
+    label: 'GOWTHAM.',
+    statusReady: 'PORTFOLIO READY',
     skipLabel: 'Skip Intro',
   },
   profile: {
@@ -33,26 +32,32 @@ export const PORTFOLIO_DATA = {
     referencePortfolioUrl: 'https://itsgowtham.vercel.app/',
     portrait: {
       src: '/images/gowtham-portrait.webp',
-      alt: 'Studio portrait of G. Gowtham in Crimson Noir lighting',
+      alt: 'Portrait of G. Gowtham',
       width: 1122,
       height: 1402,
       caption: 'G. GOWTHAM // SALEM, INDIA',
     },
   },
   hero: {
-    sectionIndex: '01 — THE INTRODUCTION',
-    eyebrow: 'THE PERSONAL PORTFOLIO OF',
-    heading: 'GOWTHAM.',
-    roleLabel: 'FULL STACK DEVELOPER · MCA CANDIDATE',
-    tagline: 'Beyond the ordinary.',
-    description: 'Building scalable web applications and meaningful digital experiences.',
-    ctaLabel: 'EXPLORE MY WORLD',
-    ctaTarget: '#about',
-    scrollLabel: 'SCROLL TO EXPLORE',
-    sculptureCaption: 'INTERACTIVE SCULPTURE // STUDIO NO. 01',
+    greeting: "HELLO, I'M",
+    heading: 'Gowtham.',
+    designation: 'Full Stack Developer',
+    academicIdentity: 'MCA Candidate · Periyar University',
+    location: 'Salem, Tamil Nadu, India',
+    description:
+      'Building reliable, scalable web applications that solve real-world problems.',
+    primaryCta: {
+      label: 'Explore Portfolio',
+      target: '#about',
+    },
+    secondaryCta: {
+      label: 'View Skills',
+      target: '#skills',
+    },
+    scrollLabel: 'Scroll to explore',
   },
   about: {
-    sectionIndex: '02 — PERSONAL IDENTITY',
+    sectionIndex: '02 — ABOUT ME',
     heading: 'Behind the identity.',
     introHeading: "I'm Gowtham.",
     title: 'Full Stack Developer',
@@ -579,7 +584,7 @@ export const ABOUT_HIGHLIGHTS = [
     padLength: 2,
     displayValue: String(PORTFOLIO_DATA.featuredProjects.length).padStart(2, '0'),
     label: 'Featured Projects',
-    note: 'Resume-listed applications',
+    note: 'Full-stack web applications',
   },
   {
     id: 'internships',

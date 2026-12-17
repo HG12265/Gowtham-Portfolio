@@ -143,7 +143,10 @@ export function MobileMenu({
       <div className="relative z-10 flex items-center justify-between border-b border-[var(--color-hairline)] pb-4">
         <div className="flex items-center gap-3">
           <Monogram size="sm" />
-          <MonoLabel tone="primary">{PORTFOLIO_DATA.brand.identityLabel}</MonoLabel>
+          <span className="font-[var(--font-display)] text-base font-bold tracking-[-0.02em] text-[var(--color-primary-text)]">
+            {PORTFOLIO_DATA.brand.name}
+            <span className="text-[var(--color-highlight-red)]">.</span>
+          </span>
         </div>
         <button
           ref={closeButtonRef}
@@ -202,13 +205,13 @@ export function MobileMenu({
         </ul>
       </nav>
 
-      {/* Upcoming Phases Roadmap (Non-interactive label list, no fake links) */}
+      {/* Upcoming Sections Indicator (Non-interactive label list, no broken links) */}
       <div
         data-mobile-nav-item
         className="relative z-10 border-t border-[var(--color-hairline)] pt-4"
       >
         <MonoLabel tone="muted" className="block text-[11px]">
-          UPCOMING CHAPTERS (FUTURE PHASES)
+          MORE SECTIONS COMING SOON
         </MonoLabel>
         <p className="mt-2 font-[var(--font-mono)] text-xs tracking-[0.06em] text-[var(--color-secondary-text)]/70">
           {UPCOMING_NAV_ITEMS.map((item) => item.label.toUpperCase()).join(' · ')}

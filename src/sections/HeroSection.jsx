@@ -1,25 +1,27 @@
 import { Suspense, lazy, useCallback, useRef, useState } from 'react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useHeroAnimation } from '../hooks/useHeroAnimation';
 import { useInViewport } from '../hooks/useInViewport';
 import { useMotion } from '../hooks/useMotion';
 import { usePageVisibility } from '../hooks/usePageVisibility';
 import { usePointerPosition } from '../hooks/usePointerPosition';
-import { BodyText, MonoLabel } from '../components/common';
+import { BodyText, Button, MonoLabel } from '../components/common';
 import {
   KineticText,
   MagneticButton,
   ScrollIndicator,
 } from '../components/animations';
+import { SocialLinks } from '../components/about';
 import { Container } from '../components/layout';
 import { SceneBoundary, SceneFallback } from '../components/three';
 
 const LazyHeroScene = lazy(() => import('../components/three/HeroScene'));
 
 /**
- * Phase 02 Cinematic Hero Section.
- * Asymmetrical editorial composition pairing dominant kinetic typography
- * with a lazy-loaded interactive Three.js Crimson Noir sculpture.
+ * Refined Phase 04.1 Hero Section.
+ * Balances a standard executive developer portfolio layout (left ~58%)
+ * with the interactive Three.js Crimson Noir sculpture (right ~42%).
  */
 export function HeroSection({ introComplete = true }) {
   const heroRef = useRef(null);
@@ -42,124 +44,144 @@ export function HeroSection({ introComplete = true }) {
     setContextLost(true);
   }, []);
 
-  const handleExploreClick = () => {
-    scrollTo(PORTFOLIO_DATA.hero.ctaTarget, { offset: -20 });
+  const handleNavigate = (target) => {
+    scrollTo(target, { offset: -20 });
   };
+
+  const { hero, socialLinks } = PORTFOLIO_DATA;
 
   return (
     <section
       id="hero"
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="cn-hero-viewport relative flex items-center overflow-x-clip"
+      className="cn-hero-viewport relative flex flex-col justify-center overflow-x-clip"
     >
-      <Container className="relative z-10 w-full py-6 md:py-10">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-4">
-          {/* Left Editorial Typography Column */}
+      <Container className="relative z-10 w-full py-5 md:py-8">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-6 lg:gap-10">
+          {/* Left Content Area (~58%) */}
           <div
             data-hero-content
-            className="relative z-20 flex flex-col items-start md:col-span-7 lg:col-span-7"
+            className="relative z-20 flex flex-col items-start md:col-span-7"
           >
-            {/* Section Index & Hairline */}
-            <div
-              data-hero-eyebrow
-              className="mb-5 flex flex-wrap items-center gap-3 sm:mb-7"
-            >
-              <MonoLabel tone="accent" className="font-medium">
-                {PORTFOLIO_DATA.hero.sectionIndex}
-              </MonoLabel>
+            {/* Minimal Introductory Label */}
+            <div data-hero-eyebrow className="mb-3 flex items-center gap-3">
               <span
-                className="h-px w-10 bg-[var(--color-cherry-red)]/70"
+                className="h-px w-8 bg-[var(--color-cherry-red)]"
                 aria-hidden="true"
               />
-              <MonoLabel tone="muted">
-                {PORTFOLIO_DATA.brand.identityLabel}
+              <MonoLabel tone="accent" className="font-medium tracking-[0.16em]">
+                {hero.greeting}
               </MonoLabel>
             </div>
 
-            {/* Eyebrow */}
-            <MonoLabel
-              data-hero-eyebrow
-              tone="muted"
-              className="mb-2.5 block tracking-[0.14em]"
-            >
-              {PORTFOLIO_DATA.hero.eyebrow}
-            </MonoLabel>
-
-            {/* Dominant Kinetic Display Heading */}
+            {/* Refined Title-Case Display Name */}
             <div data-hero-title-wrap className="w-full">
               <KineticText
                 id="hero-heading"
-                text={PORTFOLIO_DATA.hero.heading}
+                text={hero.heading}
                 accentLastChar
               />
             </div>
 
-            {/* Verified Professional Identity Label */}
+            {/* Prominent Professional Designation */}
+            <p
+              data-hero-designation
+              className="cn-hero-designation mt-2.5 font-[var(--font-display)] font-semibold text-[var(--color-primary-text)] sm:mt-3"
+            >
+              {hero.designation}
+            </p>
+
+            {/* Supporting Academic Identity & Location */}
             <div
               data-hero-supporting
-              className="mt-4 inline-flex items-center gap-2.5 rounded-[var(--radius-sm)] border border-[var(--color-muted-border)] bg-[var(--color-elevated-surface)]/80 px-3 py-1.5"
+              className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-[var(--color-secondary-text)] sm:text-[15px]"
             >
+              <span className="font-[var(--font-sans)] font-medium text-[var(--color-primary-text)]/85">
+                {hero.academicIdentity}
+              </span>
               <span
-                className="h-1.5 w-1.5 rounded-full bg-[var(--color-cherry-red)]"
+                className="hidden h-1 w-1 rounded-full bg-[var(--color-cherry-red)] sm:inline-block"
                 aria-hidden="true"
               />
-              <MonoLabel tone="primary" className="text-[11px] tracking-[0.12em]">
-                {PORTFOLIO_DATA.hero.roleLabel}
-              </MonoLabel>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin
+                  className="h-3.5 w-3.5 text-[var(--color-cherry-red)]"
+                  aria-hidden="true"
+                />
+                <span>{hero.location}</span>
+              </span>
             </div>
 
-            {/* Creative Tagline & Supporting Copy */}
-            <div className="mt-4 max-w-xl sm:mt-5">
-              <p
-                data-hero-supporting
-                className="font-[var(--font-display)] text-xl font-medium tracking-[-0.015em] text-[var(--color-primary-text)] sm:text-2xl md:text-[1.65rem]"
-              >
-                {PORTFOLIO_DATA.hero.tagline}
-              </p>
-              <BodyText
-                data-hero-supporting
-                size="lead"
-                className="mt-2.5 max-w-md"
-              >
-                {PORTFOLIO_DATA.hero.description}
-              </BodyText>
-            </div>
+            {/* Concise Professional Introduction */}
+            <BodyText
+              data-hero-supporting
+              size="lead"
+              className="mt-4 max-w-xl text-[16.5px] leading-relaxed sm:mt-5 sm:text-[18.5px]"
+            >
+              {hero.description}
+            </BodyText>
 
-            {/* Primary Magnetic CTA + Scroll Indicator */}
+            {/* Primary & Secondary CTA Buttons */}
             <div
               data-hero-actions
-              className="mt-8 flex flex-wrap items-center gap-5 sm:mt-10 sm:gap-7"
+              className="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-8"
             >
-              <MagneticButton onClick={handleExploreClick}>
-                {PORTFOLIO_DATA.hero.ctaLabel}
+              <MagneticButton
+                strength={0.12}
+                onClick={() => handleNavigate(hero.primaryCta.target)}
+              >
+                {hero.primaryCta.label}
               </MagneticButton>
 
-              <ScrollIndicator
-                label={PORTFOLIO_DATA.hero.scrollLabel}
-                onClick={handleExploreClick}
-              />
+              <Button
+                as="a"
+                href={hero.secondaryCta.target}
+                variant="secondary"
+                size="lg"
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleNavigate(hero.secondaryCta.target);
+                }}
+                rightIcon={
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                }
+                className="group"
+              >
+                {hero.secondaryCta.label}
+              </Button>
+            </div>
+
+            {/* Minimal Social Profile Links */}
+            <div
+              data-hero-socials
+              className="mt-6 border-t border-[var(--color-hairline)] pt-5 sm:mt-7"
+            >
+              <SocialLinks links={socialLinks} variant="minimal" />
             </div>
           </div>
 
-          {/* Right / Mobile-Framed 3D Sculpture Stage */}
+          {/* Right 3D Sculpture Area (~42%) */}
           <div
             data-hero-sculpture
-            className="relative z-10 flex flex-col items-center justify-center md:col-span-5 lg:col-span-5"
+            className="relative z-10 flex items-center justify-center md:col-span-5"
           >
             {/* Controlled studio halo behind sculpture */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 m-auto h-[72%] w-[72%] rounded-full opacity-55"
+              className="pointer-events-none absolute inset-0 m-auto h-[72%] w-[72%] rounded-full opacity-50"
               style={{
                 background:
-                  'radial-gradient(circle at center, rgba(210, 4, 45, 0.24) 0%, rgba(144, 0, 31, 0.08) 46%, transparent 72%)',
+                  'radial-gradient(circle at center, rgba(210, 4, 45, 0.22) 0%, rgba(144, 0, 31, 0.08) 46%, transparent 72%)',
               }}
             />
 
             <div
               aria-hidden="true"
-              className="relative h-[270px] w-full max-w-[340px] sm:h-[330px] sm:max-w-[400px] md:h-[400px] md:max-w-none lg:h-[490px] lg:w-[112%] lg:-ml-8 xl:h-[540px] xl:w-[116%] xl:-ml-12"
+              className="relative h-[250px] w-full max-w-[310px] sm:h-[310px] sm:max-w-[370px] md:h-[390px] md:max-w-none lg:h-[460px] xl:h-[500px]"
             >
               <SceneBoundary
                 forceFallback={contextLost}
@@ -177,14 +199,15 @@ export function HeroSection({ introComplete = true }) {
                 </Suspense>
               </SceneBoundary>
             </div>
-
-            <MonoLabel
-              tone="muted"
-              className="mt-1 text-center text-[10px] tracking-[0.14em] opacity-70"
-            >
-              {PORTFOLIO_DATA.hero.sculptureCaption}
-            </MonoLabel>
           </div>
+        </div>
+
+        {/* Minimal Scroll Indicator */}
+        <div data-hero-scroll className="mt-4 flex justify-start md:mt-6">
+          <ScrollIndicator
+            label={hero.scrollLabel}
+            onClick={() => handleNavigate(hero.primaryCta.target)}
+          />
         </div>
       </Container>
     </section>

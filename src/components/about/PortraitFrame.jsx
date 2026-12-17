@@ -134,7 +134,7 @@ export function PortraitFrame({
               />
               <Monogram size="lg" className="relative z-10 h-24 w-24 text-5xl" />
               <MonoLabel tone="muted" className="relative z-10 mt-5 text-[11px]">
-                G. GOWTHAM // STUDIO MONOGRAM
+                G. GOWTHAM // FULL STACK DEVELOPER
               </MonoLabel>
             </div>
           )}

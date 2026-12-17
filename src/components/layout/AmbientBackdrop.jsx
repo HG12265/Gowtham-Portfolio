@@ -86,9 +86,9 @@ export function AmbientBackdrop() {
         className="cn-pointer-spotlight absolute inset-0"
       />
 
-      {/* Ultra-subtle architectural grid */}
+      {/* Subtle architectural grid kept understated behind typography */}
       <div
-        className="absolute inset-0 opacity-[0.025]"
+        className="absolute inset-0 opacity-[0.014]"
         style={{
           backgroundImage:
             'linear-gradient(to right, #f5f5f5 1px, transparent 1px), linear-gradient(to bottom, #f5f5f5 1px, transparent 1px)',

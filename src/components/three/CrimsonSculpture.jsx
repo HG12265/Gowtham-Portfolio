@@ -57,48 +57,48 @@ export function CrimsonSculpture({
     const ringSegments = isMobile ? 84 : 140;
 
     return {
-      knot: new THREE.TorusKnotGeometry(1.0, 0.25, tubularSegments, radialSegments, 2, 3),
-      outerRing: new THREE.TorusGeometry(1.68, 0.018, 16, ringSegments),
-      innerRing: new THREE.TorusGeometry(1.42, 0.011, 16, ringSegments),
-      core: new THREE.SphereGeometry(0.28, 32, 32),
+      knot: new THREE.TorusKnotGeometry(1.0, 0.24, tubularSegments, radialSegments, 2, 3),
+      outerRing: new THREE.TorusGeometry(1.56, 0.012, 16, ringSegments),
+      innerRing: new THREE.TorusGeometry(1.34, 0.008, 16, ringSegments),
+      core: new THREE.SphereGeometry(0.24, 32, 32),
     };
   }, [isMobile]);
 
   const materials = useMemo(() => {
     return {
       knot: new THREE.MeshPhysicalMaterial({
-        color: '#7c041e',
-        metalness: 0.9,
-        roughness: 0.28,
+        color: '#9c0929',
+        metalness: 0.82,
+        roughness: 0.24,
         roughnessMap: roughnessMap || null,
-        clearcoat: 0.72,
-        clearcoatRoughness: 0.16,
-        reflectivity: 0.92,
-        emissive: '#1e0006',
-        emissiveIntensity: 0.25,
-        envMapIntensity: 1.45,
+        clearcoat: 0.8,
+        clearcoatRoughness: 0.14,
+        reflectivity: 0.94,
+        emissive: '#2c030c',
+        emissiveIntensity: 0.24,
+        envMapIntensity: 1.75,
       }),
       outerRing: new THREE.MeshStandardMaterial({
-        color: '#292929',
-        metalness: 0.92,
+        color: '#4a4a52',
+        metalness: 0.88,
         roughness: 0.24,
-        envMapIntensity: 1.3,
+        envMapIntensity: 1.45,
       }),
       innerRing: new THREE.MeshStandardMaterial({
         color: '#d2042d',
-        metalness: 0.84,
-        roughness: 0.28,
-        emissive: '#3a000d',
-        emissiveIntensity: 0.2,
-        envMapIntensity: 1.25,
+        metalness: 0.82,
+        roughness: 0.26,
+        emissive: '#38020d',
+        emissiveIntensity: 0.18,
+        envMapIntensity: 1.35,
       }),
       core: new THREE.MeshPhysicalMaterial({
-        color: '#0a0a0a',
-        metalness: 0.75,
-        roughness: 0.12,
+        color: '#161618',
+        metalness: 0.8,
+        roughness: 0.14,
         clearcoat: 1.0,
         clearcoatRoughness: 0.08,
-        envMapIntensity: 1.6,
+        envMapIntensity: 1.7,
       }),
     };
   }, [roughnessMap]);
@@ -116,10 +116,10 @@ export function CrimsonSculpture({
     const root = rootRef.current;
     if (!root) return;
 
-    const targetScale = introComplete ? (isMobile ? 0.88 : 1.0) : 0.84;
+    const targetScale = introComplete ? (isMobile ? 0.8 : 0.9) : 0.76;
 
     if (reducedMotion) {
-      root.scale.setScalar(isMobile ? 0.88 : 1.0);
+      root.scale.setScalar(isMobile ? 0.8 : 0.9);
       root.rotation.set(0.18, -0.35, 0.08);
       root.position.set(0, 0, 0);
       return;
@@ -165,7 +165,7 @@ export function CrimsonSculpture({
   });
 
   return (
-    <group ref={rootRef} scale={isMobile ? 0.88 : 1.0}>
+    <group ref={rootRef} scale={isMobile ? 0.8 : 0.9}>
       <mesh
         ref={knotRef}
         geometry={geometries.knot}

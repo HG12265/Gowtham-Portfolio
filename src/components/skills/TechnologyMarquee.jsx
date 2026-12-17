@@ -96,7 +96,7 @@ export function TechnologyMarquee({
 
       <div className="cn-marquee-track items-center">
         {/* Track A: Keyboard focusable & screen-reader accessible */}
-        <ul aria-label="All verified technologies" className="flex items-center">
+        <ul aria-label="Technologies" className="flex items-center">
           {skills.map((skill) => {
             const isSelected = selectedSkillId === skill.id;
             return (

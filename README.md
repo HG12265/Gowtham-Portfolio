@@ -1,9 +1,9 @@
-# GOWTHAM. — Crimson Noir Portfolio (Phase 04)
+# GOWTHAM. — Crimson Noir Portfolio (Phase 04.1)
 
 A custom-engineered, cinematic personal portfolio built around the **Crimson Noir** visual identity.  
-**Current Milestone:** Phase 04 — Interactive Skills & Technologies ("The Technology Arsenal"). Phases 01–03 foundations remain preserved.
+**Current Milestone:** Phase 04.1 — Premium Homepage Refinement & Global Public Content Cleanup (Phases 01–04 foundations preserved).
 
-> **Scope Notice:** Phase 04 delivers the `#skills` section (`03 — TECHNICAL CAPABILITIES`), interactive technology orbit, category filter, asymmetric Bento Grid, integrated detail profile, conceptual full-stack architecture visualization, seamless 15-technology marquee, and motion pause controls. Projects, Education, Experience, Certifications, Contact, and Resume download belong to Phase 05+ after manual approval.
+> **Scope Notice:** Phase 04.1 refines the homepage Hero into a balanced professional developer portfolio composition, improves Three.js sculpture lighting and visibility, streamlines navigation, and removes internal verification/phase/edition terminology from all public-facing UI. Projects, Education, Experience, Certifications, Contact, and Resume download belong to Phase 05+ after manual approval.
 
 ---
 
@@ -69,6 +69,14 @@ Gowtham-Portfolio
 ├── vite.config.js
 └── README.md
 ```
+
+---
+
+## Phase 04.1 Refinement Summary
+
+- **Homepage Composition (`HeroSection.jsx`, `homepage.css`, `useHeroAnimation.js`):** Balanced two-column desktop layout (~58% content left, ~42% 3D sculpture right) featuring `HELLO, I'M`, title-case `Gowtham.`, prominent `Full Stack Developer` designation, `MCA Candidate · Periyar University`, `Salem, Tamil Nadu, India`, professional introduction, `Explore Portfolio` (`#about`) + `View Skills` (`#skills`) CTAs, minimal social links (`GitHub`, `LinkedIn`, `Email`), and scroll indicator.
+- **3D Sculpture & Lighting (`CrimsonSculpture.jsx`, `SceneLighting.jsx`, `HeroScene.jsx`):** Raised metallic crimson albedo (`#9c0929`), added neutral hemisphere and front-left fill lights alongside cherry-red rim lighting, thinned outer orbital rings, and scaled sculpture proportionally (`0.9` desktop / `0.8` mobile, camera `z: 5.8`, `fov: 36`) so all facets remain legible throughout rotation.
+- **Global Public Content Cleanup:** Removed public-facing `PORTFOLIO // EDITION 04`, `INTERACTIVE SCULPTURE // STUDIO NO. 01`, `EXHIBITION READY`, `FUTURE PHASES`, `Resume-verified`, `RESUME-LISTED PROJECT EVIDENCE`, and `Resume-listed` wording; replaced `RESUME-LISTED PROJECT EVIDENCE` in `TechnologyDetailPanel.jsx` with `Related Projects` and `02 — PERSONAL IDENTITY` with `02 — ABOUT ME`, preserving all 15 verified skills, 5 categories, 4 project records, and factual associations.
 
 ---
 

@@ -100,7 +100,7 @@ export function TechnologyDetailPanel({ skill, heading = 'TECHNOLOGY PROFILE' })
           {skill.shortDescription}
         </BodyText>
 
-        {/* Verified Project Associations (Omitted when none exist) */}
+        {/* Related Projects (Omitted when none exist) */}
         {relatedProjects.length > 0 && (
           <div className="mt-6 border-t border-[var(--color-hairline)] pt-5">
             <div className="mb-3 flex items-center gap-2">
@@ -109,7 +109,7 @@ export function TechnologyDetailPanel({ skill, heading = 'TECHNOLOGY PROFILE' })
                 aria-hidden="true"
               />
               <MonoLabel tone="muted" className="text-[11px]">
-                RESUME-LISTED PROJECT EVIDENCE ({relatedProjects.length})
+                Related Projects
               </MonoLabel>
             </div>
             <ul className="space-y-2">
@@ -130,10 +130,12 @@ export function TechnologyDetailPanel({ skill, heading = 'TECHNOLOGY PROFILE' })
         )}
       </div>
 
-      {/* Footer Metadata & Optional Official Documentation */}
+      {/* Footer Category & Optional Official Documentation */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-hairline)] pt-4">
         <MonoLabel tone="muted" className="text-[10px]">
-          {skill.source}
+          {skill.isArchitecturalCapability
+            ? 'Architectural Capability'
+            : category?.title || 'Technical Skill'}
         </MonoLabel>
 
         {skill.officialDocumentationUrl && (
