@@ -1,0 +1,142 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-jet-black);
+    color: var(--color-primary-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-jet-black);
+    color: var(--color-primary-text);
+    min-height: 100dvh;
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  /* Prevent anchor jump mismatch when Lenis manages scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--color-primary-text);
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  /* Accessible keyboard focus indicator across all interactive elements */
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-highlight-red);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-jet-black);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-smoke-gray);
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--color-jet-black);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-cherry-red);
+  }
+}
+
+@layer components {
+  .noir-hairline {
+    border-color: var(--color-muted-border);
+  }
+
+  .noir-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--color-muted-border) 20%,
+      rgba(210, 4, 45, 0.4) 50%,
+      var(--color-muted-border) 80%,
+      transparent 100%
+    );
+  }
+
+  /* Subtle editorial cherry-red ambient vignette without heavy CSS blur */
+  .crimson-ambient-backdrop {
+    background-image:
+      radial-gradient(
+        60% 42% at 78% 12%,
+        rgba(144, 0, 31, 0.22) 0%,
+        rgba(210, 4, 45, 0.06) 45%,
+        transparent 75%
+      ),
+      radial-gradient(
+        50% 35% at 15% 75%,
+        rgba(144, 0, 31, 0.12) 0%,
+        transparent 70%
+      );
+  }
+
+  /* Lightweight SVG-free CSS micro-grain texture for future cinematic layers */
+  .crimson-film-grain {
+    background-image: radial-gradient(rgba(245, 245, 245, 0.035) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

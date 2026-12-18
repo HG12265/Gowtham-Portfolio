@@ -1,84 +1,60 @@
 /* ==========================================================================
    CRIMSON NOIR — GLOBAL DESIGN TOKENS
-   Distribution target: ~65% Jet Black | ~25% Smoke/Neutral | ~10% Cherry Red
+   Distribution target: ~65% Jet Black / ~25% Smoke & Neutral Surfaces / ~10% Cherry Red
    ========================================================================== */
 
 :root {
-  /* Core Brand Palette */
+  /* Core Palette */
   --color-jet-black: #080808;
   --color-secondary-bg: #111111;
   --color-elevated-surface: #171717;
   --color-smoke-gray: #292929;
   --color-muted-border: #333333;
 
-  /* Cherry Red Accent Spectrum */
-  --color-cherry-red: #d2042d;
-  --color-deep-cherry: #90001f;
-  --color-highlight-red: #ff3658;
+  /* Crimson Accents */
+  --color-cherry-red: #D2042D;
+  --color-deep-cherry: #90001F;
+  --color-highlight-red: #FF3658;
 
-  /* Typography Ink Tokens */
-  --color-primary-text: #f5f5f5;
-  --color-secondary-text: #a1a1aa;
+  /* Typography Ink */
+  --color-primary-text: #F5F5F5;
+  --color-secondary-text: #A1A1AA;
 
-  /* Semantic & Surface Derivations */
-  --color-cherry-tint: rgba(210, 4, 45, 0.1);
-  --color-cherry-border: rgba(210, 4, 45, 0.42);
-  --color-surface-glass: rgba(23, 23, 23, 0.78);
-  --color-hairline: rgba(255, 255, 255, 0.08);
-
-  /* Font Families with Reliable System Fallbacks */
+  /* Typography Stacks */
   --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Fluid Typography Scale (320px -> 1920px) */
-  --text-hero: clamp(2.5rem, 6.2vw, 6rem);
-  --text-h1: clamp(2rem, 4.4vw, 4rem);
-  --text-h2: clamp(1.5rem, 3vw, 2.75rem);
-  --text-h3: clamp(1.1875rem, 1.8vw, 1.625rem);
-  --text-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
-  --text-body: clamp(0.9375rem, 0.98vw, 1rem);
-  --text-small: 0.875rem;
-  --text-mono: clamp(0.75rem, 0.82vw, 0.8125rem);
+  /* Layout & Responsive Spacing */
+  --container-max-width: 82rem;
+  --container-narrow-width: 64rem;
+  --space-gutter: clamp(1rem, 4vw, 3.5rem);
+  --space-section: clamp(4rem, 9vw, 8.5rem);
+  --space-section-sm: clamp(2.5rem, 5vw, 5rem);
 
-  /* Line Heights & Letter Spacing */
-  --leading-display: 0.96;
-  --leading-heading: 1.12;
-  --leading-body: 1.65;
-  --tracking-display: -0.035em;
-  --tracking-heading: -0.02em;
-  --tracking-mono: 0.08em;
-
-  /* Responsive Spacing & Layout */
-  --container-max: 1380px;
-  --container-padding-x: clamp(1rem, 4vw, 3.5rem);
-  --section-padding-y: clamp(3.5rem, 7vw, 6.5rem);
-  --card-padding: clamp(1.25rem, 2.4vw, 2rem);
-
-  /* Border & Radius Tokens */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
+  /* Radii & Borders */
+  --radius-surface: 0.875rem;
+  --radius-control: 0.5rem;
   --radius-pill: 9999px;
-  --border-width-hairline: 1px;
+  --border-subtle: 1px solid var(--color-muted-border);
+  --border-crimson: 1px solid rgba(210, 4, 45, 0.45);
 
-  /* Restrained Shadow Tokens (Avoid excessive blur/neon) */
-  --shadow-surface: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 28px -18px rgba(0, 0, 0, 0.85);
-  --shadow-elevated: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 36px -20px rgba(0, 0, 0, 0.92);
-  --shadow-cherry-focus: 0 0 0 1px rgba(210, 4, 45, 0.45), 0 10px 24px -16px rgba(210, 4, 45, 0.45);
+  /* Shadows (Restrained depth, avoiding excessive glow/neon) */
+  --shadow-surface: 0 12px 32px -12px rgba(0, 0, 0, 0.78);
+  --shadow-elevated: 0 20px 48px -16px rgba(0, 0, 0, 0.86), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --shadow-crimson-glow: 0 10px 28px -10px rgba(210, 4, 45, 0.35);
+  --shadow-crimson-subtle: 0 0 22px -8px rgba(210, 4, 45, 0.2);
 
-  /* Animation Timing Tokens */
-  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Motion & Animation Timing */
   --duration-fast: 180ms;
-  --duration-base: 300ms;
+  --duration-base: 320ms;
   --duration-slow: 600ms;
-  --duration-cinematic: 900ms;
+  --duration-cinematic: 950ms;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Z-Index Architecture */
-  --z-backdrop: 0;
-  --z-canvas: 1;
+  /* Stacking Layers */
+  --z-ambient: 0;
   --z-content: 10;
   --z-header: 40;
   --z-overlay: 60;
