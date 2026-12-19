@@ -3,13 +3,14 @@
    Scoped strictly to #projects, .cn-reel-*, .cn-cs-*, and .cn-lightbox-*.
    ========================================================================== */
 
-/* ---------- CINEMA REEL V2 ---------- */
+/* ---------- CINEMA REEL V3 ---------- */
 .cn-reel-section {
   position: relative;
-  scroll-margin-top: 72px;
+  scroll-margin-top: var(--header-height, 72px);
   background-color: var(--color-jet-black);
   border-top: 1px solid var(--color-hairline);
-  padding-block: clamp(3rem, 5vw, 4.25rem) clamp(3.25rem, 5.5vw, 4.5rem);
+  padding-top: 26px;
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
   overflow-x: clip;
 }
 
@@ -22,7 +23,17 @@
     var(--reel-accent, rgba(19, 70, 82, 0.4)) 0%,
     rgba(8, 8, 8, 0) 72%
   );
-  transition: background 520ms var(--ease-cinematic);
+  transition: opacity 620ms cubic-bezier(0.18, 0.84, 0.16, 1);
+}
+
+.cn-reel-heading-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.cn-vt-hero {
+  view-transition-name: case-study-hero;
 }
 
 .cn-reel-inner {
@@ -34,7 +45,7 @@
 
 .cn-reel-header {
   text-align: center;
-  margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem);
+  margin-bottom: 22px;
 }
 
 .cn-reel-heading {
@@ -101,6 +112,25 @@
   border-color: rgba(210, 4, 45, 0.6);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .cn-reel-center:hover .cn-reel-img {
+    transform: scale(1.01);
+  }
+
+  .cn-reel-cta:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.cn-reel-cta:active,
+.cn-reel-arrow:active {
+  transform: scale(0.96);
+}
+
+.cn-reel-arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
 .cn-reel-side {
   position: relative;
   z-index: 1;
@@ -146,6 +176,7 @@
   object-fit: cover;
   object-position: top center;
   display: block;
+  transition: transform 320ms cubic-bezier(0.18, 0.84, 0.16, 1);
 }
 
 .cn-reel-error {
@@ -245,12 +276,13 @@
 
 .cn-reel-title {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.55rem);
+  font-size: clamp(1.55rem, 2.8vw, 2.4rem);
   line-height: 1.08;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--color-primary-text);
-  margin: 0.5rem 0 0;
+  margin: 0.45rem 0 0;
+  min-height: 1.15em;
 }
 
 .cn-reel-summary {
@@ -303,9 +335,9 @@
 
 .cn-reel-mark {
   position: relative;
-  width: 24px;
+  min-width: 24px;
   height: 24px;
-  padding: 0;
+  padding: 0 3px;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -322,8 +354,8 @@
   border-radius: 9999px;
   background-color: var(--color-smoke-gray);
   transition:
-    background-color 200ms var(--ease-cinematic),
-    transform 200ms var(--ease-cinematic);
+    background-color 240ms cubic-bezier(0.18, 0.84, 0.16, 1),
+    width 280ms cubic-bezier(0.18, 0.84, 0.16, 1);
 }
 
 .cn-reel-mark:hover::before {
@@ -332,7 +364,7 @@
 
 .cn-reel-mark.is-active::before {
   background-color: var(--color-cherry-red);
-  transform: scaleX(1.3);
+  width: 36px;
 }
 
 /* ---------- FULL CASE STUDY PAGE ---------- */
@@ -415,6 +447,10 @@
   color: var(--color-primary-text);
 }
 
+.cn-cs-jump-btn.is-active {
+  color: var(--color-highlight-red);
+}
+
 .cn-cs-topbar-index {
   font-family: var(--font-mono);
   font-size: 0.76rem;
@@ -441,7 +477,7 @@
   padding-block: clamp(3rem, 6vw, 5.25rem) clamp(2.5rem, 4vw, 3.5rem);
   background: radial-gradient(
     ellipse 55% 60% at 80% 35%,
-    rgba(210, 4, 45, 0.14) 0%,
+    var(--cs-accent, rgba(210, 4, 45, 0.14)) 0%,
     rgba(8, 8, 8, 0) 70%
   );
 }
@@ -564,6 +600,56 @@
   height: 100%;
   object-fit: contain;
   display: block;
+  animation: cnCsImgIn 280ms var(--ease-cinematic);
+}
+
+@keyframes cnCsImgIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cn-cs-highlights {
+  list-style: none;
+  margin: clamp(2.5rem, 4.5vw, 3.5rem) 0 0;
+  padding: 1.75rem 0 0;
+  border-top: 1px solid var(--color-hairline);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .cn-cs-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cn-cs-highlight-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cn-cs-highlight-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-highlight-red);
+}
+
+.cn-cs-highlight-text {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--color-primary-text);
 }
 
 .cn-cs-hero-img.is-portrait {
@@ -1127,10 +1213,19 @@
 @media (prefers-reduced-motion: reduce) {
   .cn-reel-pool,
   .cn-reel-slide,
+  .cn-reel-img,
   .cn-reel-arrow,
   .cn-reel-mark::before,
   .cn-cs-step,
   .cn-cs-next-link {
     transition: none !important;
+  }
+
+  .cn-cs-hero-img {
+    animation: none !important;
+  }
+
+  .cn-vt-hero {
+    view-transition-name: none !important;
   }
 }

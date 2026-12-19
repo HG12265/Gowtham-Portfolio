@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { CinematicPreloader } from './components/animations';
 import { AmbientBackdrop, Navbar } from './components/layout';
 import { PROJECTS, findProjectById } from './data/projects';
@@ -87,22 +88,65 @@ export function App() {
     return undefined;
   }, [caseStudyId]);
 
-  const handleOpenCaseStudy = useCallback((project, openerEl) => {
-    if (!project) return;
-    if (!getCaseStudyIdFromHash()) {
-      savedScrollYRef.current = window.scrollY;
-      lastOpenerRef.current = openerEl || null;
-    }
-    const idx = PROJECTS.findIndex((p) => p.id === project.id);
-    if (idx !== -1) setReelIndex(idx);
-    window.location.hash = `#/case-study/${project.id}`;
-  }, []);
+  const handleOpenCaseStudy = useCallback(
+    (project, openerEl) => {
+      if (!project) return;
+      if (!getCaseStudyIdFromHash()) {
+        savedScrollYRef.current = window.scrollY;
+        lastOpenerRef.current = openerEl || null;
+      }
+      const idx = PROJECTS.findIndex((p) => p.id === project.id);
+      if (idx !== -1) setReelIndex(idx);
+
+      const updateRoute = () => {
+        window.location.hash = `#/case-study/${project.id}`;
+        setCaseStudyId(project.id);
+      };
+
+      if (
+        !reducedMotion &&
+        typeof document !== 'undefined' &&
+        typeof document.startViewTransition === 'function'
+      ) {
+        try {
+          document.startViewTransition(() => {
+            flushSync(updateRoute);
+          });
+          return;
+        } catch {
+          // Fall through to standard update if View Transition fails.
+        }
+      }
+
+      updateRoute();
+    },
+    [reducedMotion]
+  );
 
   const handleBackToReel = useCallback(() => {
     returningFromCaseStudyRef.current = true;
-    window.history.replaceState(null, '', '#projects');
-    setCaseStudyId(null);
-  }, []);
+    const updateRoute = () => {
+      window.history.replaceState(null, '', '#projects');
+      setCaseStudyId(null);
+    };
+
+    if (
+      !reducedMotion &&
+      typeof document !== 'undefined' &&
+      typeof document.startViewTransition === 'function'
+    ) {
+      try {
+        document.startViewTransition(() => {
+          flushSync(updateRoute);
+        });
+        return;
+      } catch {
+        // Fall through cleanly.
+      }
+    }
+
+    updateRoute();
+  }, [reducedMotion]);
 
   const devPreview = getDevPreviewMode();
 
@@ -162,13 +206,13 @@ export function App() {
       <main id="main-content" tabIndex={-1} className="outline-none">
         <HeroSection introComplete={introComplete} />
         <AboutSection />
-        <SkillsSection />
         <ProjectsSection
           activeIndex={reelIndex}
           onActiveIndexChange={setReelIndex}
           onOpenCaseStudy={handleOpenCaseStudy}
           ctaButtonRef={reelCtaRef}
         />
+        <SkillsSection />
       </main>
     </div>
   );

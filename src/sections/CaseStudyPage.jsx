@@ -29,6 +29,7 @@ export function CaseStudyPage({ project, onBackToReel, onOpenProject }) {
   const [workflowStep, setWorkflowStep] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeChapter, setActiveChapter] = useState('cs-overview');
 
   const nextProject = getNextProject(project.id);
   const total = PROJECTS.length;
@@ -66,6 +67,28 @@ export function CaseStudyPage({ project, onBackToReel, onOpenProject }) {
     };
   }, [project.id]);
 
+  // Highlight active chapter in the sticky reading bar as the user scrolls.
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined;
+    const ids = ['cs-overview', 'cs-challenge', 'cs-workflow', 'cs-engineering'];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!els.length) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveChapter(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: 0.05 }
+    );
+
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [project.id]);
+
   const scrollToBand = useCallback((id) => {
     const target = document.getElementById(id);
     if (target) {
@@ -99,7 +122,10 @@ export function CaseStudyPage({ project, onBackToReel, onOpenProject }) {
   const wfCaption = project.captions[wfImageIndex] || `Screenshot ${wfImageIndex + 1}`;
 
   return (
-    <article className="cn-cs-page">
+    <article
+      className="cn-cs-page"
+      style={{ '--cs-accent': project.accentPool }}
+    >
       {/* Compact Sticky Top Bar */}
       <header className="cn-cs-topbar">
         <div className="cn-cs-topbar-inner">
@@ -122,8 +148,9 @@ export function CaseStudyPage({ project, onBackToReel, onOpenProject }) {
               <button
                 key={item.id}
                 type="button"
+                aria-current={activeChapter === item.id ? 'true' : undefined}
                 onClick={() => scrollToBand(item.id)}
-                className="cn-cs-jump-btn"
+                className={`cn-cs-jump-btn${activeChapter === item.id ? ' is-active' : ''}`}
               >
                 {item.label}
               </button>
@@ -223,7 +250,7 @@ export function CaseStudyPage({ project, onBackToReel, onOpenProject }) {
                   src={heroSrc}
                   alt={`${project.fullTitle} — ${heroCaption}`}
                   decoding="async"
-                  className={`cn-cs-hero-img${isHeroPortrait ? ' is-portrait' : ''}`}
+                  className={`cn-cs-hero-img${isHeroPortrait ? ' is-portrait' : ''}${heroSlide === (project.lead ?? 0) ? ' cn-vt-hero' : ''}`}
                 />
 
                 <button
@@ -279,7 +306,7 @@ export function CaseStudyPage({ project, onBackToReel, onOpenProject }) {
         </div>
       </section>
 
-      {/* Band 2 — The Challenge (no card borders) */}
+      {/* Band 2 — The Challenge (borderless + 3 project-specific capabilities) */}
       <section id="cs-challenge" className="cn-cs-challenge">
         <div className="cn-cs-container">
           <p className="cn-cs-section-label">The challenge</p>
@@ -287,6 +314,17 @@ export function CaseStudyPage({ project, onBackToReel, onOpenProject }) {
             <h2 className="cn-cs-question">{project.question}</h2>
             <p className="cn-cs-problem">{project.problem}</p>
           </div>
+
+          {project.highlights?.length > 0 && (
+            <ol className="cn-cs-highlights">
+              {project.highlights.map((item, idx) => (
+                <li key={item} className="cn-cs-highlight-item">
+                  <span className="cn-cs-highlight-num">0{idx + 1}</span>
+                  <span className="cn-cs-highlight-text">{item}</span>
+                </li>
+              ))}
+            </ol>
+          )}
         </div>
       </section>
 

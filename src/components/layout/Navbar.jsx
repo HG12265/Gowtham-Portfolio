@@ -20,6 +20,29 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
+  const headerRef = useRef(null);
+
+  // Measure actual fixed-header height once & on resize so anchor offsets stay exact.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof document === 'undefined') return undefined;
+
+    const applyHeight = () => {
+      const h = Math.ceil(header.getBoundingClientRect().height || 72);
+      document.documentElement.style.setProperty('--header-height', `${h}px`);
+    };
+
+    applyHeight();
+
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', applyHeight, { passive: true });
+      return () => window.removeEventListener('resize', applyHeight);
+    }
+
+    const observer = new ResizeObserver(applyHeight);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -57,7 +80,10 @@ export function Navbar() {
 
   const handleNavigate = useCallback(
     (href) => {
-      scrollTo(href, { offset: href === '#hero' ? 0 : -20 });
+      const headerHeight = headerRef.current
+        ? Math.ceil(headerRef.current.getBoundingClientRect().height)
+        : 72;
+      scrollTo(href, { offset: href === '#hero' ? 0 : -headerHeight });
     },
     [scrollTo]
   );
@@ -69,6 +95,7 @@ export function Navbar() {
   return (
     <>
       <header
+        ref={headerRef}
         data-navbar
         className={cn(
           'fixed inset-x-0 top-0 z-[var(--z-header)] pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color] duration-300 ease-[var(--ease-cinematic)]',

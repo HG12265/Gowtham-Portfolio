@@ -84,7 +84,7 @@ export const PORTFOLIO_DATA = {
     },
   },
   skillsSection: {
-    sectionIndex: '03 — TECHNICAL CAPABILITIES',
+    sectionIndex: '04 — TECHNICAL CAPABILITIES',
     heading: 'The technology arsenal.',
     tagline: 'The tools behind the experience.',
     description:

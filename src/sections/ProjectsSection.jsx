@@ -7,9 +7,10 @@ import { useMotion } from '../hooks/useMotion';
 const SWIPE_THRESHOLD = 45;
 
 /**
- * Phase 05.3 — Cinema Reel V2.
- * Perspective 3-slide reel (prev | active | next) with ambient per-project colour pool,
- * scoped keyboard/swipe navigation, single active index, and 10 progress marks.
+ * Phase 05.4 — Cinema Reel V3.
+ * Perspective 3-cover reel with masked entrance choreography, directional 3D slide
+ * transitions, dual crossfading ambient colour pools, scoped keyboard/swipe controls,
+ * and shared-element View Transition support into CaseStudyPage.
  */
 export function ProjectsSection({
   activeIndex = 0,
@@ -23,6 +24,12 @@ export function ProjectsSection({
 
   const [failedCovers, setFailedCovers] = useState({});
   const [attemptMap, setAttemptMap] = useState({});
+  const [slideDir, setSlideDir] = useState(1);
+  const [poolState, setPoolState] = useState(() => ({
+    a: PROJECTS[activeIndex]?.accentPool || PROJECTS[0].accentPool,
+    b: PROJECTS[activeIndex]?.accentPool || PROJECTS[0].accentPool,
+    showA: true,
+  }));
 
   const total = PROJECTS.length;
   const safeIndex = ((activeIndex % total) + total) % total;
@@ -33,61 +40,172 @@ export function ProjectsSection({
   const prevProject = PROJECTS[prevIndex];
   const nextProject = PROJECTS[nextIndex];
 
-  // One-time subtle entrance reveal on section scroll.
+  // One-time V3 entrance reveal as #projects enters the viewport.
   useGSAP(
     () => {
       const root = sectionRef.current;
       if (!root) return;
-      const items = root.querySelectorAll('[data-reel-reveal]');
+
+      const headingMask = root.querySelector('[data-reel-heading-line]');
+      const centerFrame = root.querySelector('[data-reel-center]');
+      const sideFrames = root.querySelectorAll('[data-reel-side]');
+      const infoItems = root.querySelectorAll('[data-reel-info-item]');
+
       if (reducedMotion) {
-        gsap.set(items, { opacity: 1, y: 0, clearProps: 'transform' });
-        return;
-      }
-      gsap.fromTo(
-        items,
-        { opacity: 0, y: 18 },
-        {
+        gsap.set([headingMask, centerFrame, sideFrames, infoItems], {
           opacity: 1,
           y: 0,
-          duration: 0.52,
-          stagger: 0.06,
-          ease: 'power3.out',
+          yPercent: 0,
+          scale: 1,
           clearProps: 'transform',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top 86%',
-            once: true,
+        });
+        return;
+      }
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      if (headingMask) {
+        tl.fromTo(
+          headingMask,
+          { yPercent: 108, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: 'power3.out',
+            clearProps: 'transform',
           },
-        }
-      );
+          0
+        );
+      }
+
+      if (centerFrame) {
+        tl.fromTo(
+          centerFrame,
+          { scale: 0.91, y: 20, opacity: 0 },
+          {
+            scale: 1,
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          },
+          0.1
+        );
+      }
+
+      if (sideFrames.length) {
+        tl.fromTo(
+          sideFrames,
+          { opacity: 0, scale: 0.76 },
+          {
+            opacity: 0.5,
+            scale: 0.82,
+            duration: 0.6,
+            stagger: 0.07,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          0.18
+        );
+      }
+
+      if (infoItems.length) {
+        tl.fromTo(
+          infoItems,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.42,
+            stagger: 0.055,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          },
+          0.2
+        );
+      }
     },
     { scope: sectionRef, dependencies: [reducedMotion] }
   );
 
-  // Subtle atomic copy update transition.
+  // Directional frame & copy transition on project switch (cancels stale tweens on rapid input).
   useEffect(() => {
     const root = sectionRef.current;
     if (!root || reducedMotion) return undefined;
+
+    const centerImg = root.querySelector('[data-reel-center-img]');
     const info = root.querySelector('[data-reel-info]');
-    if (!info) return undefined;
-    const tween = gsap.fromTo(
-      info,
-      { opacity: 0.4, y: 8 },
-      { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out', clearProps: 'transform' }
-    );
-    return () => tween.kill();
-  }, [safeIndex, reducedMotion]);
+    const tweens = [];
+
+    if (centerImg) {
+      tweens.push(
+        gsap.fromTo(
+          centerImg,
+          {
+            opacity: 0.42,
+            scale: 0.9,
+            rotationY: slideDir >= 0 ? -24 : 24,
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            rotationY: 0,
+            duration: 0.62,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          }
+        )
+      );
+    }
+
+    if (info) {
+      tweens.push(
+        gsap.fromTo(
+          info,
+          { opacity: 0.35, y: 8 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.38,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          }
+        )
+      );
+    }
+
+    return () => {
+      tweens.forEach((t) => t.kill());
+    };
+  }, [safeIndex, slideDir, reducedMotion]);
 
   const selectIndex = useCallback(
-    (idx) => {
+    (idx, explicitDir = null) => {
       const wrapped = ((idx % total) + total) % total;
+      if (wrapped === safeIndex) return;
+      const inferredDir = explicitDir ?? (idx > safeIndex ? 1 : -1);
+      setSlideDir(inferredDir);
+      const nextColor = PROJECTS[wrapped].accentPool;
+      setPoolState((prev) =>
+        prev.showA
+          ? { ...prev, b: nextColor, showA: false }
+          : { ...prev, a: nextColor, showA: true }
+      );
       onActiveIndexChange?.(wrapped);
     },
-    [onActiveIndexChange, total]
+    [onActiveIndexChange, safeIndex, total]
   );
 
-  const goPrev = useCallback(() => selectIndex(safeIndex - 1), [selectIndex, safeIndex]);
-  const goNext = useCallback(() => selectIndex(safeIndex + 1), [selectIndex, safeIndex]);
+  const goPrev = useCallback(() => selectIndex(safeIndex - 1, -1), [selectIndex, safeIndex]);
+  const goNext = useCallback(() => selectIndex(safeIndex + 1, 1), [selectIndex, safeIndex]);
 
   // Scoped keyboard navigation strictly inside #projects.
   const handleKeyDown = (event) => {
@@ -162,6 +280,7 @@ export function ProjectsSection({
     return (
       <img
         key={key}
+        data-reel-center-img={isActive ? 'true' : undefined}
         src={src}
         alt={isActive ? `${project.fullTitle} — ${project.captions[0]}` : ''}
         width={1600}
@@ -169,7 +288,7 @@ export function ProjectsSection({
         loading={isActive && safeIndex === 0 ? 'eager' : 'lazy'}
         decoding="async"
         onError={() => setFailedCovers((prev) => ({ ...prev, [key]: true }))}
-        className="cn-reel-img"
+        className={`cn-reel-img${isActive ? ' cn-vt-hero' : ''}`}
       />
     );
   };
@@ -181,22 +300,39 @@ export function ProjectsSection({
       aria-labelledby="projects-heading"
       onKeyDown={handleKeyDown}
       className="cn-reel-section relative z-10"
-      style={{ '--reel-accent': activeProject.accentPool }}
     >
-      {/* Soft radial pool of active project colour fading to jet black */}
-      <div className="cn-reel-pool" aria-hidden="true" />
+      {/* Dual static ambient colour pools for smooth crossfade */}
+      <div
+        className="cn-reel-pool"
+        aria-hidden="true"
+        style={{
+          '--reel-accent': poolState.a,
+          opacity: poolState.showA ? 1 : 0,
+        }}
+      />
+      <div
+        className="cn-reel-pool"
+        aria-hidden="true"
+        style={{
+          '--reel-accent': poolState.b,
+          opacity: poolState.showA ? 0 : 1,
+        }}
+      />
 
       <div className="cn-reel-inner">
-        {/* Compact Heading */}
-        <header data-reel-reveal className="cn-reel-header">
+        {/* Compact Masked Heading */}
+        <header className="cn-reel-header">
           <h2 id="projects-heading" className="cn-reel-heading">
-            Selected work<span className="text-[var(--color-cherry-red)]">.</span>
+            <span className="cn-reel-heading-mask">
+              <span data-reel-heading-line className="inline-block">
+                Selected work<span className="text-[var(--color-cherry-red)]">.</span>
+              </span>
+            </span>
           </h2>
         </header>
 
         {/* Perspective 3-Cover Cinema Stage */}
         <div
-          data-reel-reveal
           className="cn-reel-stage-wrap"
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
@@ -209,6 +345,7 @@ export function ProjectsSection({
             {/* Previous Receding Cover */}
             <button
               type="button"
+              data-reel-side
               onClick={goPrev}
               aria-label={`Select previous project: ${prevProject.title}`}
               className="cn-reel-slide cn-reel-side cn-reel-prev"
@@ -219,6 +356,7 @@ export function ProjectsSection({
             {/* Active Centre 16:10 Screen */}
             <button
               type="button"
+              data-reel-center
               onClick={handleActiveCoverClick}
               aria-label={`View case study for ${activeProject.fullTitle}`}
               className="cn-reel-slide cn-reel-center"
@@ -229,6 +367,7 @@ export function ProjectsSection({
             {/* Next Receding Cover */}
             <button
               type="button"
+              data-reel-side
               onClick={goNext}
               aria-label={`Select next project: ${nextProject.title}`}
               className="cn-reel-slide cn-reel-side cn-reel-next"
@@ -264,7 +403,7 @@ export function ProjectsSection({
 
         {/* Active Project Meta & Primary Action */}
         <div data-reel-info className="cn-reel-info">
-          <p className="cn-reel-meta">
+          <p data-reel-info-item className="cn-reel-meta">
             <span className="cn-reel-index">
               {activeProject.index} / {String(total).padStart(2, '0')}
             </span>
@@ -274,22 +413,29 @@ export function ProjectsSection({
             <span>{activeProject.role}</span>
           </p>
 
-          <h3 className="cn-reel-title">{activeProject.title}</h3>
-          <p className="cn-reel-summary">{activeProject.summary}</p>
+          <h3 data-reel-info-item className="cn-reel-title">
+            {activeProject.title}
+          </h3>
+          <p data-reel-info-item className="cn-reel-summary">
+            {activeProject.summary}
+          </p>
 
-          <div className="cn-reel-cta-row">
+          <div data-reel-info-item className="cn-reel-cta-row">
             <button
               ref={ctaButtonRef}
               type="button"
               onClick={(event) => onOpenCaseStudy?.(activeProject, event.currentTarget)}
-              className="cn-reel-cta"
+              className="cn-reel-cta group"
             >
               <span>View case study</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </button>
           </div>
 
-          {/* 10 Short Clickable Progress Marks */}
+          {/* 10 Clickable Progress Marks (active stretches 18px -> 36px) */}
           <div
             role="group"
             aria-label="Select project"

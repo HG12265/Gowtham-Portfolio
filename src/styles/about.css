@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .cn-about-section {
-  scroll-margin-top: 72px;
+  scroll-margin-top: var(--header-height, 72px);
 }
 
 .cn-portrait-frame {

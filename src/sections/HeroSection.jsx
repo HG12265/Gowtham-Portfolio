@@ -34,7 +34,9 @@ export function HeroSection({ introComplete = true }) {
   });
 
   const handleNavigate = (target) => {
-    scrollTo(target, { offset: -20 });
+    const header = document.querySelector('[data-navbar]');
+    const offset = header ? -Math.ceil(header.getBoundingClientRect().height) : -72;
+    scrollTo(target, { offset: target === '#hero' ? 0 : offset });
   };
 
   const { hero, socialLinks } = PORTFOLIO_DATA;
