@@ -5,5 +5,4 @@ export { TechnologyDetailPanel } from './TechnologyDetailPanel';
 export { SkillCategoryFilter } from './SkillCategoryFilter';
 export { SkillCategoryCard } from './SkillCategoryCard';
 export { SkillBentoGrid } from './SkillBentoGrid';
-export { FullStackArchitecture } from './FullStackArchitecture';
 export { TechnologyMarquee } from './TechnologyMarquee';

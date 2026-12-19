@@ -33,11 +33,9 @@
   inset: 0;
   pointer-events: none;
   opacity: var(--card-glow-active, 0);
-  background: radial-gradient(
-    360px circle at var(--card-mx, 50%) var(--card-my, 50%),
-    rgba(210, 4, 45, 0.11),
-    transparent 68%
-  );
+  background: radial-gradient(360px circle at var(--card-mx, 50%) var(--card-my, 50%),
+      rgba(210, 4, 45, 0.11),
+      transparent 68%);
   transition: opacity 280ms var(--ease-cinematic);
 }
 
@@ -52,6 +50,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -61,6 +60,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(-360deg);
   }
@@ -94,6 +94,7 @@
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -110,40 +111,13 @@
   animation-play-state: paused !important;
 }
 
-/* Architectural Request-Response Data Pulse */
-@keyframes cnDataPulse {
-  0% {
-    transform: translateX(-10%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(110%);
-    opacity: 0;
-  }
-}
-
-.cn-data-pulse {
-  animation: cnDataPulse 2.8s var(--ease-cinematic) infinite;
-}
-
-.cn-data-pulse-paused .cn-data-pulse {
-  animation-play-state: paused !important;
-  opacity: 0.35;
-}
-
 @media (prefers-reduced-motion: reduce) {
+
   .cn-orbit-ring-cw,
   .cn-orbit-counter-cw,
   .cn-orbit-ring-ccw,
   .cn-orbit-counter-ccw,
-  .cn-marquee-track,
-  .cn-data-pulse {
+  .cn-marquee-track {
     animation: none !important;
     transform: none !important;
   }

@@ -21,8 +21,6 @@ export function useSkillsAnimation({ skillsRef, reducedMotion }) {
       const orbitCore = root.querySelector('[data-orbit-core]');
       const filterBar = root.querySelector('[data-skills-filter]');
       const bentoCards = root.querySelectorAll('[data-bento-card]');
-      const archSection = root.querySelector('[data-arch-section]');
-      const archLayers = root.querySelectorAll('[data-arch-layer], [data-arch-support]');
       const marquee = root.querySelector('[data-skills-marquee]');
 
       if (reducedMotion) {
@@ -36,8 +34,6 @@ export function useSkillsAnimation({ skillsRef, reducedMotion }) {
             orbitCore,
             filterBar,
             bentoCards,
-            archSection,
-            archLayers,
             marquee,
           ],
           {
@@ -170,28 +166,7 @@ export function useSkillsAnimation({ skillsRef, reducedMotion }) {
         );
       }
 
-      // Stage 07: Architecture Layers
-      if (archSection && archLayers.length) {
-        gsap.fromTo(
-          archLayers,
-          { opacity: 0, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.55,
-            stagger: 0.1,
-            ease: ANIMATION_TOKENS.easings.cinematic,
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: archSection,
-              start: 'top 84%',
-              once: true,
-            },
-          }
-        );
-      }
-
-      // Stage 08: Marquee Reveal
+      // Stage 07: Marquee Reveal
       if (marquee) {
         gsap.fromTo(
           marquee,

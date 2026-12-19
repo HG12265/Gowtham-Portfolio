@@ -7,7 +7,6 @@ import { useSkillsAnimation } from '../hooks/useSkillsAnimation';
 import { BodyText, MonoLabel } from '../components/common';
 import { Container } from '../components/layout';
 import {
-  FullStackArchitecture,
   MotionPauseControl,
   SkillBentoGrid,
   SkillCategoryFilter,
@@ -19,7 +18,7 @@ import {
 /**
  * Phase 04 — Interactive Skills & Technologies Section ("THE TECHNOLOGY ARSENAL").
  * Unifies the interactive technology orbit, live detail profile, category filter,
- * asymmetric Bento Grid, conceptual full-stack architecture, and seamless marquee.
+ * asymmetric Bento Grid, and seamless marquee.
  */
 export function SkillsSection() {
   const skillsRef = useRef(null);
@@ -193,21 +192,6 @@ export function SkillsSection() {
             activeCategory={activeCategory}
             selectedSkillId={selectedSkill?.id}
             onSelectSkill={handleSelectSkill}
-          />
-        </div>
-
-        {/* Conceptual Full-Stack Architecture Visualization */}
-        <div className="mt-12 sm:mt-14">
-          <FullStackArchitecture
-            title={skillsSection.architecture.heading}
-            description={skillsSection.architecture.description}
-            disclaimer={skillsSection.architecture.disclaimer}
-            selectedSkillId={selectedSkill?.id}
-            onSelectSkill={handleSelectSkill}
-            isMotionPaused={isMotionPaused}
-            reducedMotion={reducedMotion}
-            inView={inView}
-            isPageVisible={isPageVisible}
           />
         </div>
 
