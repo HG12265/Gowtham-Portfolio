@@ -1,5 +1,7 @@
+import { PROJECT_ID_ALIASES, PROJECTS } from './projects';
+
 /**
- * Centralized Portfolio Content & Verified Personal Data (Phase 04)
+ * Centralized Portfolio Content & Verified Personal Data (Phase 05)
  * Primary factual source: Verified resume-derived profile & technical capabilities.
  * Supplementary references: itsgowtham.vercel.app, LinkedIn, GitHub.
  *
@@ -180,7 +182,7 @@ export const PORTFOLIO_DATA = {
       iconAlt: 'Python logo',
       fallbackGlyph: 'PY',
       brandTint: '#3776AB',
-      relatedProjectIds: ['cs-pg-entrance-portal', 'periyar-phd-entrance-portal'],
+      relatedProjectIds: ['pu-entrance-portal', 'phd-entrance-portal'],
       source: 'Resume-verified technical skill and FastAPI examination portals',
       displayOrder: 1,
       officialDocumentationUrl: 'https://docs.python.org/3/',
@@ -197,9 +199,9 @@ export const PORTFOLIO_DATA = {
       fallbackGlyph: 'RE',
       brandTint: '#61DAFB',
       relatedProjectIds: [
-        'cs-pg-entrance-portal',
-        'periyar-phd-entrance-portal',
-        'cs-mentor-mentee-system',
+        'pu-entrance-portal',
+        'phd-entrance-portal',
+        'academic-mentor-mentee-platform',
       ],
       source: 'Resume-verified technical skill and university web portals',
       displayOrder: 2,
@@ -216,7 +218,7 @@ export const PORTFOLIO_DATA = {
       iconAlt: 'Next.js logo',
       fallbackGlyph: 'NX',
       brandTint: '#F5F5F5',
-      relatedProjectIds: ['periyar-academic-portal'],
+      relatedProjectIds: ['periyar-university-department-portal'],
       source: 'Resume-verified project technology (Periyar University Academic Portal)',
       displayOrder: 3,
       officialDocumentationUrl: 'https://nextjs.org/docs',
@@ -264,7 +266,7 @@ export const PORTFOLIO_DATA = {
       iconAlt: 'Node.js logo',
       fallbackGlyph: 'ND',
       brandTint: '#5FA04E',
-      relatedProjectIds: ['periyar-academic-portal', 'cs-mentor-mentee-system'],
+      relatedProjectIds: ['periyar-university-department-portal', 'academic-mentor-mentee-platform'],
       source: 'Resume-verified backend runtime and university systems',
       displayOrder: 6,
       officialDocumentationUrl: 'https://nodejs.org/en/docs',
@@ -280,7 +282,7 @@ export const PORTFOLIO_DATA = {
       iconAlt: 'Express.js logo',
       fallbackGlyph: 'EX',
       brandTint: '#A1A1AA',
-      relatedProjectIds: ['periyar-academic-portal', 'cs-mentor-mentee-system'],
+      relatedProjectIds: ['periyar-university-department-portal', 'academic-mentor-mentee-platform'],
       source: 'Resume-verified backend framework',
       displayOrder: 7,
       officialDocumentationUrl: 'https://expressjs.com/',
@@ -296,7 +298,7 @@ export const PORTFOLIO_DATA = {
       iconAlt: 'FastAPI logo',
       fallbackGlyph: 'FA',
       brandTint: '#009688',
-      relatedProjectIds: ['cs-pg-entrance-portal', 'periyar-phd-entrance-portal'],
+      relatedProjectIds: ['pu-entrance-portal', 'phd-entrance-portal'],
       source: 'Resume-verified Python API framework in examination portals',
       displayOrder: 8,
       officialDocumentationUrl: 'https://fastapi.tiangolo.com/',
@@ -331,10 +333,10 @@ export const PORTFOLIO_DATA = {
       fallbackGlyph: 'SQL',
       brandTint: '#4479A1',
       relatedProjectIds: [
-        'periyar-academic-portal',
-        'cs-pg-entrance-portal',
-        'periyar-phd-entrance-portal',
-        'cs-mentor-mentee-system',
+        'periyar-university-department-portal',
+        'pu-entrance-portal',
+        'phd-entrance-portal',
+        'academic-mentor-mentee-platform',
       ],
       source: 'Resume-verified relational database across four projects',
       displayOrder: 10,
@@ -436,40 +438,13 @@ export const PORTFOLIO_DATA = {
   /* ========================================================================
      FUTURE PHASE DATA (CENTRALIZED FOR PHASE 05–08 — NOT RENDERED AS FULL SECTIONS)
      ======================================================================== */
-  featuredProjects: [
-    {
-      id: 'periyar-academic-portal',
-      index: '01',
-      title: 'Periyar University Academic Portal – Schools & Departments',
-      technologies: ['Next.js', 'Node.js', 'Express.js', 'MySQL'],
-      description:
-        'Responsive database-driven academic portal for managing school and department information, with a structured full-stack architecture supporting scalable content management and production deployment.',
-    },
-    {
-      id: 'cs-pg-entrance-portal',
-      index: '02',
-      title: 'Computer Science Department – PG Entrance Examination Portal',
-      technologies: ['React.js', 'Python FastAPI', 'MySQL'],
-      description:
-        'Production-oriented online examination platform supporting candidate registration, authentication, examination workflows, answer submission, and result processing.',
-    },
-    {
-      id: 'periyar-phd-entrance-portal',
-      index: '03',
-      title: 'Periyar University – Ph.D. Entrance Examination Portal',
-      technologies: ['React.js', 'Python FastAPI', 'MySQL'],
-      description:
-        'Online examination platform supporting candidate verification, authentication, question delivery, examination management, concurrent candidate activity, answer submission, and result processing.',
-    },
-    {
-      id: 'cs-mentor-mentee-system',
-      index: '04',
-      title: 'Computer Science Department – Mentor-Mentee Management System',
-      technologies: ['React.js', 'Node.js', 'Express.js', 'MySQL'],
-      description:
-        'Centralized academic mentoring platform supporting mentor allocation, student records, academic monitoring, dashboards, and reporting.',
-    },
-  ],
+  featuredProjects: PROJECTS.map((project) => ({
+    id: project.id,
+    index: project.index,
+    title: project.fullTitle,
+    technologies: project.stack,
+    description: project.summary,
+  })),
   education: [
     {
       id: 'mca',
@@ -569,9 +544,13 @@ export const SKILLS_BY_ID = Object.fromEntries(
   PORTFOLIO_DATA.skillsList.map((skill) => [skill.id, skill])
 );
 
-export const PROJECTS_BY_ID = Object.fromEntries(
-  PORTFOLIO_DATA.featuredProjects.map((project) => [project.id, project])
-);
+export const PROJECTS_BY_ID = Object.fromEntries([
+  ...PORTFOLIO_DATA.featuredProjects.map((project) => [project.id, project]),
+  ...Object.entries(PROJECT_ID_ALIASES).map(([alias, canonical]) => [
+    alias,
+    PORTFOLIO_DATA.featuredProjects.find((project) => project.id === canonical),
+  ]),
+].filter(([, value]) => Boolean(value)));
 
 export const CATEGORIES_BY_ID = Object.fromEntries(
   PORTFOLIO_DATA.skillCategories.map((category) => [category.id, category])

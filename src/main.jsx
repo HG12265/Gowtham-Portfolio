@@ -7,6 +7,7 @@ import './styles/homepage.css';
 import './styles/developer-workspace.css';
 import './styles/about.css';
 import './styles/skills.css';
+import './styles/projects.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

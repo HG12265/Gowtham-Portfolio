@@ -33,7 +33,7 @@ export const NAV_ITEMS = [
     index: '04',
     label: 'Projects',
     href: '#projects',
-    enabled: false,
+    enabled: true,
     phase: '05',
   },
   {
