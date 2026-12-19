@@ -99,6 +99,26 @@
   outline-offset: 4px;
 }
 
+.cn-reel-center-float {
+  position: relative;
+  z-index: 3;
+  animation: cnReelBreath 6.2s ease-in-out infinite;
+}
+
+.cn-reel-center-float:hover {
+  animation-play-state: paused;
+}
+
+@keyframes cnReelBreath {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
 .cn-reel-center {
   position: relative;
   z-index: 3;
@@ -106,6 +126,26 @@
   width: auto;
   max-width: 51vw;
   box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.92);
+  transform-style: preserve-3d;
+}
+
+.cn-reel-sheen {
+  position: absolute;
+  inset: -15% -60%;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 65%
+  );
+  opacity: 0;
+  transform: translateX(-120%);
+  transition: opacity 280ms var(--ease-cinematic);
+}
+
+.cn-reel-center.is-tilting .cn-reel-sheen {
+  opacity: 1;
 }
 
 .cn-reel-center:hover {
@@ -299,6 +339,8 @@
 }
 
 .cn-reel-cta {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -315,7 +357,28 @@
   cursor: pointer;
   transition:
     background-color 200ms var(--ease-cinematic),
-    border-color 200ms var(--ease-cinematic);
+    border-color 200ms var(--ease-cinematic),
+    transform 200ms var(--ease-cinematic);
+}
+
+.cn-reel-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 80%
+  );
+  transform: translateX(-115%);
+  transition: transform 560ms cubic-bezier(0.18, 0.84, 0.16, 1);
+  pointer-events: none;
+}
+
+.cn-reel-cta:hover::after,
+.cn-reel-cta:focus-visible::after {
+  transform: translateX(115%);
 }
 
 .cn-reel-cta:hover {
@@ -1219,6 +1282,16 @@
   .cn-cs-step,
   .cn-cs-next-link {
     transition: none !important;
+  }
+
+  .cn-reel-center-float {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .cn-reel-sheen,
+  .cn-reel-cta::after {
+    display: none !important;
   }
 
   .cn-cs-hero-img {

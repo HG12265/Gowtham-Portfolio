@@ -2,15 +2,20 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react';
 import { gsap, useGSAP } from '../config/animation';
 import { PROJECTS, resolveProjectAsset } from '../data/projects';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useMotion } from '../hooks/useMotion';
 
 const SWIPE_THRESHOLD = 45;
 
 /**
- * Phase 05.4 — Cinema Reel V3.
- * Perspective 3-cover reel with masked entrance choreography, directional 3D slide
- * transitions, dual crossfading ambient colour pools, scoped keyboard/swipe controls,
- * and shared-element View Transition support into CaseStudyPage.
+ * Phase 05.4 — Cinema Reel V3 (Enhanced Motion).
+ * Perspective 3-cover reel with:
+ * - Masked viewport entrance + subtle scroll-linked header/pool parallax
+ * - Directional 3D perspective transitions across active & receding frames
+ * - Fine-pointer 3D tilt + specular sheen sweep on the active centre cover
+ * - Calm ambient breathing float (pauses on hover & reduced motion)
+ * - Staggered title-card transitions for meta, title, summary & CTA
+ * - Shared-element View Transition into CaseStudyPage
  */
 export function ProjectsSection({
   activeIndex = 0,
@@ -19,8 +24,15 @@ export function ProjectsSection({
   ctaButtonRef,
 }) {
   const sectionRef = useRef(null);
+  const centerBtnRef = useRef(null);
+  const stageRef = useRef(null);
+  const sheenRef = useRef(null);
+  const hasSwitchedRef = useRef(false);
   const swipeRef = useRef({ active: false, startX: 0, startY: 0, didSwipe: false });
+
   const { reducedMotion } = useMotion();
+  const hasFinePointer = useMediaQuery('(hover: hover) and (pointer: fine)');
+  const enableTilt = hasFinePointer && !reducedMotion;
 
   const [failedCovers, setFailedCovers] = useState({});
   const [attemptMap, setAttemptMap] = useState({});
@@ -40,7 +52,7 @@ export function ProjectsSection({
   const prevProject = PROJECTS[prevIndex];
   const nextProject = PROJECTS[nextIndex];
 
-  // One-time V3 entrance reveal as #projects enters the viewport.
+  // One-time V3 entrance reveal + subtle scroll-linked parallax on pool & header.
   useGSAP(
     () => {
       const root = sectionRef.current;
@@ -50,6 +62,7 @@ export function ProjectsSection({
       const centerFrame = root.querySelector('[data-reel-center]');
       const sideFrames = root.querySelectorAll('[data-reel-side]');
       const infoItems = root.querySelectorAll('[data-reel-info-item]');
+      const header = root.querySelector('[data-reel-header]');
 
       if (reducedMotion) {
         gsap.set([headingMask, centerFrame, sideFrames, infoItems], {
@@ -77,7 +90,7 @@ export function ProjectsSection({
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.45,
+            duration: 0.48,
             ease: 'power3.out',
             clearProps: 'transform',
           },
@@ -88,28 +101,29 @@ export function ProjectsSection({
       if (centerFrame) {
         tl.fromTo(
           centerFrame,
-          { scale: 0.91, y: 20, opacity: 0 },
+          { scale: 0.9, y: 24, opacity: 0 },
           {
             scale: 1,
             y: 0,
             opacity: 1,
-            duration: 0.65,
-            ease: 'power3.out',
+            duration: 0.72,
+            ease: 'power4.out',
             clearProps: 'transform',
           },
-          0.1
+          0.08
         );
       }
 
       if (sideFrames.length) {
         tl.fromTo(
           sideFrames,
-          { opacity: 0, scale: 0.76 },
+          { opacity: 0, scale: 0.74, y: 16 },
           {
             opacity: 0.5,
             scale: 0.82,
-            duration: 0.6,
-            stagger: 0.07,
+            y: 0,
+            duration: 0.65,
+            stagger: 0.08,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           },
@@ -120,77 +134,173 @@ export function ProjectsSection({
       if (infoItems.length) {
         tl.fromTo(
           infoItems,
-          { opacity: 0, y: 12 },
+          { opacity: 0, y: 14 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.42,
-            stagger: 0.055,
+            duration: 0.46,
+            stagger: 0.06,
             ease: 'power3.out',
             clearProps: 'transform',
           },
-          0.2
+          0.22
         );
+      }
+
+      if (header) {
+        gsap.to(header, {
+          y: -14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
       }
     },
     { scope: sectionRef, dependencies: [reducedMotion] }
   );
 
-  // Directional frame & copy transition on project switch (cancels stale tweens on rapid input).
+  // Expressive directional 3D slide + staggered title-card transition on switch.
   useEffect(() => {
+    if (!hasSwitchedRef.current) return undefined;
     const root = sectionRef.current;
     if (!root || reducedMotion) return undefined;
 
     const centerImg = root.querySelector('[data-reel-center-img]');
-    const info = root.querySelector('[data-reel-info]');
-    const tweens = [];
+    const sidePrev = root.querySelector('.cn-reel-prev');
+    const sideNext = root.querySelector('.cn-reel-next');
+    const infoItems = root.querySelectorAll('[data-reel-info-item]');
+
+    const tl = gsap.timeline();
 
     if (centerImg) {
-      tweens.push(
-        gsap.fromTo(
-          centerImg,
-          {
-            opacity: 0.42,
-            scale: 0.9,
-            rotationY: slideDir >= 0 ? -24 : 24,
-          },
-          {
-            opacity: 1,
-            scale: 1,
-            rotationY: 0,
-            duration: 0.62,
-            ease: 'power3.out',
-            clearProps: 'transform',
-          }
-        )
+      tl.fromTo(
+        centerImg,
+        {
+          opacity: 0.32,
+          scale: 0.88,
+          x: slideDir >= 0 ? 58 : -58,
+          rotationY: slideDir >= 0 ? -20 : 20,
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          x: 0,
+          rotationY: 0,
+          duration: 0.62,
+          ease: 'power4.out',
+          clearProps: 'transform',
+        },
+        0
       );
     }
 
-    if (info) {
-      tweens.push(
-        gsap.fromTo(
-          info,
-          { opacity: 0.35, y: 8 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.38,
-            ease: 'power3.out',
-            clearProps: 'transform',
-          }
-        )
+    if (sidePrev) {
+      tl.fromTo(
+        sidePrev,
+        { x: slideDir >= 0 ? 18 : -24, opacity: 0.25 },
+        { x: 0, opacity: 0.5, duration: 0.5, ease: 'power3.out', clearProps: 'x,opacity' },
+        0.04
+      );
+    }
+
+    if (sideNext) {
+      tl.fromTo(
+        sideNext,
+        { x: slideDir >= 0 ? 24 : -18, opacity: 0.25 },
+        { x: 0, opacity: 0.5, duration: 0.5, ease: 'power3.out', clearProps: 'x,opacity' },
+        0.04
+      );
+    }
+
+    if (infoItems.length) {
+      tl.fromTo(
+        infoItems,
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          stagger: 0.045,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        },
+        0.06
       );
     }
 
     return () => {
-      tweens.forEach((t) => t.kill());
+      tl.kill();
     };
   }, [safeIndex, slideDir, reducedMotion]);
+
+  // Fine-pointer 3D tilt + specular sheen across the active cover (zero React rerenders).
+  useEffect(() => {
+    const btn = centerBtnRef.current;
+    const sheen = sheenRef.current;
+    if (!btn || !enableTilt) return undefined;
+
+    let cachedRect = null;
+    const rotXTo = gsap.quickTo(btn, 'rotationX', { duration: 0.48, ease: 'power3.out' });
+    const rotYTo = gsap.quickTo(btn, 'rotationY', { duration: 0.48, ease: 'power3.out' });
+    const sheenXTo = sheen
+      ? gsap.quickTo(sheen, 'xPercent', { duration: 0.5, ease: 'power3.out' })
+      : null;
+
+    const handleEnter = () => {
+      cachedRect = btn.getBoundingClientRect();
+      btn.classList.add('is-tilting');
+    };
+
+    const handleMove = (event) => {
+      if (!cachedRect) cachedRect = btn.getBoundingClientRect();
+      if (!cachedRect.width || !cachedRect.height) return;
+
+      const nx = ((event.clientX - cachedRect.left) / cachedRect.width - 0.5) * 2;
+      const ny = ((event.clientY - cachedRect.top) / cachedRect.height - 0.5) * 2;
+      const cx = Math.max(-1, Math.min(1, nx));
+      const cy = Math.max(-1, Math.min(1, ny));
+
+      rotYTo(cx * 4.5);
+      rotXTo(-cy * 3.5);
+      if (sheenXTo) sheenXTo(cx * 40);
+    };
+
+    const handleLeave = () => {
+      cachedRect = null;
+      btn.classList.remove('is-tilting');
+      rotXTo(0);
+      rotYTo(0);
+      if (sheenXTo) sheenXTo(-120);
+    };
+
+    const handleResize = () => {
+      cachedRect = null;
+    };
+
+    btn.addEventListener('pointerenter', handleEnter, { passive: true });
+    btn.addEventListener('pointermove', handleMove, { passive: true });
+    btn.addEventListener('pointerleave', handleLeave, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    return () => {
+      btn.removeEventListener('pointerenter', handleEnter);
+      btn.removeEventListener('pointermove', handleMove);
+      btn.removeEventListener('pointerleave', handleLeave);
+      window.removeEventListener('resize', handleResize);
+      btn.classList.remove('is-tilting');
+      gsap.set(btn, { rotationX: 0, rotationY: 0 });
+    };
+  }, [enableTilt]);
 
   const selectIndex = useCallback(
     (idx, explicitDir = null) => {
       const wrapped = ((idx % total) + total) % total;
       if (wrapped === safeIndex) return;
+      hasSwitchedRef.current = true;
       const inferredDir = explicitDir ?? (idx > safeIndex ? 1 : -1);
       setSlideDir(inferredDir);
       const nextColor = PROJECTS[wrapped].accentPool;
@@ -207,7 +317,6 @@ export function ProjectsSection({
   const goPrev = useCallback(() => selectIndex(safeIndex - 1, -1), [selectIndex, safeIndex]);
   const goNext = useCallback(() => selectIndex(safeIndex + 1, 1), [selectIndex, safeIndex]);
 
-  // Scoped keyboard navigation strictly inside #projects.
   const handleKeyDown = (event) => {
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
@@ -321,7 +430,7 @@ export function ProjectsSection({
 
       <div className="cn-reel-inner">
         {/* Compact Masked Heading */}
-        <header className="cn-reel-header">
+        <header data-reel-header className="cn-reel-header">
           <h2 id="projects-heading" className="cn-reel-heading">
             <span className="cn-reel-heading-mask">
               <span data-reel-heading-line className="inline-block">
@@ -333,6 +442,7 @@ export function ProjectsSection({
 
         {/* Perspective 3-Cover Cinema Stage */}
         <div
+          ref={stageRef}
           className="cn-reel-stage-wrap"
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
@@ -353,16 +463,20 @@ export function ProjectsSection({
               {renderSlideImg(prevProject, false)}
             </button>
 
-            {/* Active Centre 16:10 Screen */}
-            <button
-              type="button"
-              data-reel-center
-              onClick={handleActiveCoverClick}
-              aria-label={`View case study for ${activeProject.fullTitle}`}
-              className="cn-reel-slide cn-reel-center"
-            >
-              {renderSlideImg(activeProject, true)}
-            </button>
+            {/* Active Centre 16:10 Screen (Tilt + Ambient Float + Sheen) */}
+            <div className="cn-reel-center-float">
+              <button
+                ref={centerBtnRef}
+                type="button"
+                data-reel-center
+                onClick={handleActiveCoverClick}
+                aria-label={`View case study for ${activeProject.fullTitle}`}
+                className="cn-reel-slide cn-reel-center"
+              >
+                {renderSlideImg(activeProject, true)}
+                <span ref={sheenRef} className="cn-reel-sheen" aria-hidden="true" />
+              </button>
+            </div>
 
             {/* Next Receding Cover */}
             <button
@@ -427,15 +541,15 @@ export function ProjectsSection({
               onClick={(event) => onOpenCaseStudy?.(activeProject, event.currentTarget)}
               className="cn-reel-cta group"
             >
-              <span>View case study</span>
+              <span className="relative z-10">View case study</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="relative z-10 h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </button>
           </div>
 
-          {/* 10 Clickable Progress Marks (active stretches 18px -> 36px) */}
+          {/* 10 Clickable Progress Marks */}
           <div
             role="group"
             aria-label="Select project"
